@@ -26,6 +26,9 @@
 - Map
 - Select
 - Count
+- Nest
+- NestList
+- Fold
 ### Loops
 - Do
 - Sum
