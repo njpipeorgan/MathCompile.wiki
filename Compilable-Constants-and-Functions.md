@@ -18,6 +18,8 @@
 - Set
 - Module
 - If
+- Do
+- Break
 - AddTo
 - SubtractFrom
 - TimesBy
@@ -30,7 +32,6 @@
 - NestList
 - Fold
 ### Loops
-- Do
 - Sum
 - Product
 ### List construction
