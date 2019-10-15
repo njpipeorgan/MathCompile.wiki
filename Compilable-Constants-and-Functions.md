@@ -32,6 +32,7 @@
 - Nest
 - NestList
 - Fold
+- FoldList
 ### Loops
 - Sum
 - Product
