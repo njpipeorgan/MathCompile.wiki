@@ -25,7 +25,7 @@
 - TimesBy
 - DivideBy
 ### Functional programming
-- Apply (partial)
+- Apply
 - Map
 - Select
 - Count
