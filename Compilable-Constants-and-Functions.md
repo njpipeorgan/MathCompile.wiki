@@ -27,6 +27,7 @@
 ### Functional programming
 - Apply
 - Map
+- MapThread (partial)
 - Select
 - Count
 - Nest
