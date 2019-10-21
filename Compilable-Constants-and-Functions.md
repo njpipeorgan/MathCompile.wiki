@@ -114,6 +114,11 @@
 - ArcCoth
 - ArcSech
 - ArcCsch
+### Special
+Gamma
+LogGamma
+Erf
+Erfc
 ### Logical
 - Not
 - And
