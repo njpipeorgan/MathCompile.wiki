@@ -115,10 +115,10 @@
 - ArcSech
 - ArcCsch
 ### Special
-Gamma
-LogGamma
-Erf
-Erfc
+- Gamma
+- LogGamma
+- Erf
+- Erfc
 ### Logical
 - Not
 - And
