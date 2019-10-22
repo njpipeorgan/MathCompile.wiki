@@ -40,6 +40,7 @@
 ### List construction
 - List
 - Dimensions
+- ArrayDepth
 - Table
 - ConstantArray
 - Range
@@ -50,6 +51,10 @@
 - Mean
 - Reverse
 - ArrayReshape
+- First
+- Last
+- Most
+- Rest
 ### Arithmetic
 - Plus
 - Subtract
