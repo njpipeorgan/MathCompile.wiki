@@ -55,6 +55,7 @@
 - Last
 - Most
 - Rest
+- Transpose
 ### Arithmetic
 - Plus
 - Subtract
