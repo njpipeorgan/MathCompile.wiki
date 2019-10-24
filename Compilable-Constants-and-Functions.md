@@ -56,6 +56,7 @@
 - Most
 - Rest
 - Transpose
+- Flatten
 ### Arithmetic
 - Plus
 - Subtract
