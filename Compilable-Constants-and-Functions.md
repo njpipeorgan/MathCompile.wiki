@@ -25,6 +25,7 @@
 - TimesBy
 - DivideBy
 ### Functional programming
+- Function
 - Apply
 - Map
 - MapThread
