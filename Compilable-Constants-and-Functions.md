@@ -34,6 +34,9 @@
 - NestList
 - Fold
 - FoldList
+- Identity
+- Composition
+- RightComposition
 ### Loops
 - Sum
 - Product
