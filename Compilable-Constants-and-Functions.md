@@ -33,6 +33,8 @@
 - Count
 - Nest
 - NestList
+- NestWhile
+- NestWhileList
 - Fold
 - FoldList
 - Identity
@@ -89,10 +91,18 @@
 - UnitStep
 - Greater
 - Less
+- Positive
+- Negative
+- NonPositive
+- NonNegative
 - GreaterEqual
 - LessEqual
 - Equal
 - Unequal
+### Integral
+- EvenQ
+- OddQ
+- Divisible
 ### Elementary
 - Exp
 - Log
