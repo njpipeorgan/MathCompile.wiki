@@ -40,6 +40,9 @@
 - Identity
 - Composition
 - RightComposition
+- AllTrue
+- AnyTrue
+- NoneTrue
 ### Loops
 - Sum
 - Product
@@ -63,6 +66,9 @@
 - Rest
 - Transpose
 - Flatten
+- Order
+- Ordering
+- Sort
 ### Arithmetic
 - Plus
 - Subtract
@@ -140,7 +146,7 @@
 - LogGamma
 - Erf
 - Erfc
-### Logical
+### Logical/Bit
 - Not
 - And
 - Or
@@ -150,6 +156,10 @@
 - Xnor
 - Implies
 - Boole
+- BitAnd
+- BitOr
+- BitXor
+- BitLength
 ### Random
 - RandomInteger
 - RandomReal
