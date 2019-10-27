@@ -1,5 +1,3 @@
-# Compilable Constants and Functions
-
 ## Constants
 ### Numerical
 - Pi
@@ -37,6 +35,8 @@
 - NestWhileList
 - Fold
 - FoldList
+- FixedPoint
+- FixedPointList
 - Identity
 - Composition
 - RightComposition
