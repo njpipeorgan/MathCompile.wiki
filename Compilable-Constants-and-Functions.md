@@ -46,14 +46,15 @@
 ### Loops
 - Sum
 - Product
-### List construction
+### List
 - List
 - Dimensions
+- Length
 - ArrayDepth
+- VectorQ
 - Table
 - ConstantArray
 - Range
-### List manipulation
 - Part
 - Span
 - Total
@@ -142,10 +143,12 @@
 - ArcSech
 - ArcCsch
 ### Special
-- Gamma
-- LogGamma
+- Gamma (partial)
+- LogGamma (partial)
 - Erf
 - Erfc
+- Beta (partial)
+- Zeta (partial)
 ### Logical/Bit
 - Not
 - And
