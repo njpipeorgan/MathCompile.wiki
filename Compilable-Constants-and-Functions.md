@@ -24,6 +24,8 @@
 - SubtractFrom
 - TimesBy
 - DivideBy
+- AppendTo
+- PrependTo
 ### Functional programming
 - Function
 - Apply
@@ -56,6 +58,8 @@
 - Range
 - Part
 - Span
+- Append
+- Prepend
 - Total
 - Mean
 - Reverse
@@ -97,6 +101,8 @@
 - UnitStep
 - Greater
 - Less
+- Min
+- Max
 - Positive
 - Negative
 - NonPositive
