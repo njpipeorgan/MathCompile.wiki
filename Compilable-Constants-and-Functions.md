@@ -18,6 +18,8 @@
 - If
 - Do
 - Break
+- Sum
+- Product
 - AddTo
 - SubtractFrom
 - TimesBy
@@ -43,9 +45,6 @@
 - AllTrue
 - AnyTrue
 - NoneTrue
-### Loops
-- Sum
-- Product
 ### List
 - List
 - Dimensions
