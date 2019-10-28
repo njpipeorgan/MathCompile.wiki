@@ -117,6 +117,7 @@
 - EvenQ
 - OddQ
 - Divisible
+- Fibonacci
 ### Elementary
 - Exp
 - Log
