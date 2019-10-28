@@ -25,6 +25,10 @@
 - SubtractFrom
 - TimesBy
 - DivideBy
+- Increment
+- Decrement
+- PreIncrement
+- PreDecrement
 - AppendTo
 - PrependTo
 ### Functional programming
