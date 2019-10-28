@@ -18,6 +18,7 @@
 - If
 - Do
 - Break
+- Scan
 - Sum
 - Product
 - AddTo
@@ -89,6 +90,7 @@
 ### Numerical
 - N
 - Abs
+- Ramp
 - Round
 - Ceiling
 - Floor
@@ -122,6 +124,7 @@
 - Log2
 - Power
 - Sqrt
+- LogisticSigmoid
 - Sin
 - Sinc
 - Cos
@@ -147,6 +150,10 @@
 - ArcCoth
 - ArcSech
 - ArcCsch
+- Haversine
+- InverseHaversine
+- Gudermannian
+- InverseGudermannian
 ### Special
 - Gamma (partial)
 - LogGamma (partial)
@@ -164,6 +171,7 @@
 - Xnor
 - Implies
 - Boole
+- BitNot
 - BitAnd
 - BitOr
 - BitXor
