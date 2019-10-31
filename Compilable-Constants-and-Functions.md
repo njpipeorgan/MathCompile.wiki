@@ -65,6 +65,7 @@
 - Span
 - Append
 - Prepend
+- Join
 - Total
 - Mean
 - Reverse
