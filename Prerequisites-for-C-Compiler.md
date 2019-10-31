@@ -1,4 +1,4 @@
-MathCompile depends on a C++ compiler that supports C++17 standard to compile *Wolfram Language* functions to machine code. The compiler used is often chose automatically, but it can be override by ``CCompilerDriver`$CCompiler``, see the [Documentation](https://reference.wolfram.com/language/CCompilerDriver/ref/$CCompiler.html) for more information. 
+MathCompile depends on a C++ compiler that supports C++17 standard to compile *Wolfram Language* functions to machine code. The compiler used is often chosen automatically, but it can be overridden by ``CCompilerDriver`$CCompiler``; see the [Documentation](https://reference.wolfram.com/language/CCompilerDriver/ref/$CCompiler.html) for more information. 
 
 # Unix-like
 
