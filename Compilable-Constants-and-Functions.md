@@ -1,4 +1,4 @@
-## Constants
+# Constants
 ### Numerical
 - Pi
 - E
@@ -11,7 +11,7 @@
 - True
 - False
 
-## Functions
+# Functions
 ### Procedual programming
 - Set
 - Module
