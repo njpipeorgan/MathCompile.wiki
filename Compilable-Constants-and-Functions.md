@@ -17,7 +17,7 @@
 - Module
 - If
 - Do
-- Break
+- Break (partial)
 - Scan
 - Sum
 - Product
