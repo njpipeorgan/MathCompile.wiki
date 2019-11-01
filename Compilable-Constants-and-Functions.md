@@ -186,3 +186,4 @@
 - RandomInteger
 - RandomReal
 - RandomComplex
+- RandomChoice
