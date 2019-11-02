@@ -58,6 +58,7 @@
 - Length
 - ArrayDepth
 - VectorQ
+- MatrixQ
 - Table
 - ConstantArray
 - Range
@@ -75,6 +76,7 @@
 - Most
 - Rest
 - Transpose
+- ConjugateTranspose
 - Flatten
 - Order
 - Ordering
@@ -104,6 +106,7 @@
 - Mod
 - Sign
 - Clip
+- Chop
 - Unitize
 - UnitStep
 - Greater
@@ -123,6 +126,7 @@
 - OddQ
 - Divisible
 - Fibonacci
+- LucasL
 ### Elementary
 - Exp
 - Log
