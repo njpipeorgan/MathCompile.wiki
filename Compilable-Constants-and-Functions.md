@@ -104,6 +104,7 @@
 - IntegerPart
 - FractionalPart
 - Mod
+- Quotient
 - Sign
 - Clip
 - Chop
@@ -127,6 +128,7 @@
 - Divisible
 - Fibonacci
 - LucasL
+- IntegerDigits (partial)
 ### Elementary
 - Exp
 - Log
