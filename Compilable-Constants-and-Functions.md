@@ -80,7 +80,9 @@
 - Flatten
 - Order
 - Ordering
+- OrderedQ
 - Sort
+- Union
 ### Arithmetic
 - Plus
 - Subtract
