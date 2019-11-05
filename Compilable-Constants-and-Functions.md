@@ -69,6 +69,7 @@
 - Join
 - Total
 - Mean
+- Dot
 - Reverse
 - ArrayReshape
 - First
