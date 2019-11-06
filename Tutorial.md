@@ -12,7 +12,10 @@ A *Wolfram Language* function that can be compiled should be a function with zer
 ```
 Function[{<arg1>, <arg2>, ...}, <body>]
 ```
-Each argument of the function should have its type specified by `Typed[<name>, <type>]`. The body of the function is an expression consist of [*compilable constants or functions*](https://github.com/njpipeorgan/MathCompile/wiki/Compilable-Constants-and-Functions), and *integral or floating-point literals*, such as `2` or `-3.1`. 
+Each argument of the function should have its type specified by `Typed[<name>, <type>]`. The body of the function is an expression consist of
+- [compilable constants or functions](https://github.com/njpipeorgan/MathCompile/wiki/Compilable-Constants-and-Functions)
+- function arguments and local variables
+- integral or floating-point literals, such as `2` or `-3.1`. 
 
 For example, 
 ```
@@ -41,7 +44,7 @@ It can be called like normal functions when arguments of correct types are suppl
 
 # Types
 
-This table shows the types supported by MathComple, and how the types are represented:
+The following table shows the types supported by MathCompile, and how the types are represented:
 
 | Type     | Width | Representation |
 |----------|-------|----------------|
@@ -56,13 +59,13 @@ The function `Typed` is used to specify the type of function arguments. For exam
 ```
 Function[{Typed[x, "UnsignedInteger32"]}, ...]
 ```
-denotes a function taking a 32-bit unsigned integer named `x` as its argument, and
-```
-Function[{Typed[x, {Real, 2}]}]
-```
-denotes a function taking a matrix of real numbers named `x` as its argument. 
+denotes a function taking a 32-bit unsigned integer named `x` as its argument.
 
 `Typed` is also used to initialize local variables. For example, 
+```
+Module[{z = Typed[{Real, 2}]}, ...]
+```
+initialize a local variable named `z` with an empty matrix of real numbers. 
 
 
  
