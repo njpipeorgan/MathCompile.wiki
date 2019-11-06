@@ -53,7 +53,7 @@ The following table shows the types supported by MathCompile, and how the types 
 | Complex  | single precision<br>double precision | `"ComplexReal32"`<br>`"ComplexReal64"` |
 | Array    | | `{<type>,<rank>}` |
 
-Three commonly used types &mdash; `Integer`, `Real`, and `Complex` &mdash; are aliases of `"Integer64"`, `"Real64"`, and `"ComplexReal64"`.
+Three commonly used types &mdash; `Integer`, `Real` and `Complex` &mdash; are aliases of `"Integer64"`, `"Real64"` and `"ComplexReal64"`.
 
 The function `Typed` is used to specify the type of function arguments. For example, 
 ```
@@ -67,5 +67,7 @@ Module[{z = Typed[{Real, 2}]}, ...]
 ```
 initialize a local variable named `z` with an empty matrix of real numbers. 
 
+# Scoping
 
- 
+*Wolfram Language* has two scoping mechanisms: lexical and dynamic scoping, of which MathCompile only support lexical scoping using `Module`.
+
