@@ -7,7 +7,7 @@
 
 # Basic usage
 
-A *Wolfram Language* function that can be compiled should have the types of its arguments specifies, and it is in the form of 
+A *Wolfram Language* function that can be compiled should have the types of its arguments specified, and is in the form of 
 ```
 Function[{Typed[<arg1>, <type1>], Typed[<arg2>, <type2>], ...}, <expression>]
 ```
