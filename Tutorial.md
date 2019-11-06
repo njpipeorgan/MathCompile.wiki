@@ -46,7 +46,7 @@ It can be called like normal functions when arguments of correct types are suppl
 
 The following table shows the types supported by MathCompile, and how the types are represented:
 
-| Type     | Width | Representation |
+| Type     | Width | Type specifier |
 |----------|-------|----------------|
 | Integer  | 8-bit<br>16-bit<br>32-bit<br>64-bit | `"Integer8"`, `"UnsignedInteger8"`<br>`"Integer16"`, `"UnsignedInteger16"`<br>`"Integer32"`, `"UnsignedInteger32"`<br>`"Integer64"`, `"UnsignedInteger64"` |
 | Real     | single precision<br>double precision | `"Real32"`<br>`"Real64"` |
