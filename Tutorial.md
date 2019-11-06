@@ -17,7 +17,7 @@ Function[{Typed[x, Integer], Typed[y, Integer]}, x + y]
 ```
 is effectively the native `Plus` function for two integers. Note that when the function is called in its uncompiled form, *Mathematica* will ignore type specifications. 
 
-The function `CompileToCode` compiles a function to C++ code, e.g.
+The function `CompileToCode` compiles a function to a string of C++ code, e.g.
 ```
 CompileToCode[Function[{Typed[x, Integer]}, x + 1]]
 ```
