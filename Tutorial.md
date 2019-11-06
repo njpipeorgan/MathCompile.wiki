@@ -1,23 +1,26 @@
 # Contents
 
 1. Basic usage
-2. Types
-3. Scoping
-4. Functions
+2. Compilable symbols
+3. Types
+4. Scoping
+5. Functions
 
 # Basic usage
 
-A *Wolfram Language* function that can be compiled should have the types of its arguments specified, and is in the form of 
+A *Wolfram Language* function that can be compiled should be a function with zero or more formal parameters:
 ```
-Function[{Typed[<arg1>, <type1>], Typed[<arg2>, <type2>], ...}, <expression>]
+Function[{<arg1>, <arg2>, ...}, <body>]
 ```
+Each argument of the function should have its type specified by `Typed[<name>, <type>]`. The body of the function is an expression consist of [*compilable constants or functions*](https://github.com/njpipeorgan/MathCompile/wiki/Compilable-Constants-and-Functions), and *integral or floating-point literals*, such as `2` or `-3.1`. 
+
 For example, 
 ```
 Function[{Typed[x, Integer], Typed[y, Integer]}, x + y]
 ```
 is effectively the native `Plus` function for two integers. Note that when the function is called in its uncompiled form, *Mathematica* will ignore type specifications. 
 
-The function `CompileToCode` compiles a function to a string of C++ code, e.g.
+The function `CompileToCode` compiles a *Wolfram Language* function to a string of C++ code, e.g.
 ```
 CompileToCode[Function[{Typed[x, Integer]}, x + 1]]
 ```
@@ -38,9 +41,28 @@ It can be called like normal functions when arguments of correct types are suppl
 
 # Types
 
+This table shows the types supported by MathComple, and how the types are represented:
 
+| Type     | Width | Representation |
+|----------|-------|----------------|
+| Integer  | 8-bit<br>16-bit<br>32-bit<br>64-bit | `"Integer8"`, `"UnsignedInteger8"`<br>`"Integer16"`, `"UnsignedInteger16"`<br>`"Integer32"`, `"UnsignedInteger32"`<br>`"Integer64"`, `"UnsignedInteger64"` |
+| Real     | single precision<br>double precision | `"Real32"`<br>`"Real64"` |
+| Complex  | single precision<br>double precision | `"ComplexReal32"`<br>`"ComplexReal64"` |
+| Array    | | `{<type>,<rank>}` |
 
+Three commonly used types &mdash; `Integer`, `Real`, and `Complex` &mdash; are aliases of `"Integer64"`, `"Real64"`, and `"ComplexReal64"`.
 
+The function `Typed` is used to specify the type of function arguments. For example, 
+```
+Function[{Typed[x, "UnsignedInteger32"]}, ...]
+```
+denotes a function taking a 32-bit unsigned integer named `x` as its argument, and
+```
+Function[{Typed[x, {Real, 2}]}]
+```
+denotes a function taking a matrix of real numbers named `x` as its argument. 
+
+`Typed` is also used to initialize local variables. For example, 
 
 
  
