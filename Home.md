@@ -22,6 +22,10 @@ And here are some scenarios where you cannot/do not need to use MathCompile:
 
 See the [Guide](https://github.com/njpipeorgan/MathCompile/wiki/Guide).
 
+# How is the performance
+
+See [Performance Comparison](https://github.com/njpipeorgan/MathCompile/wiki/Performance-Comparison) between compiled and not compiled functions on a few interesting problems from Project Euler.
+
 # What to expect
 
 MathCompile is still in a very early stage, where a lot of functionalities are to be implemented. Here is a *incomplete* list of what will possibly be added. 
