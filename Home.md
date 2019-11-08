@@ -1,10 +1,10 @@
-## What is MathCompile
+# What is MathCompile
 
 MathCompile is a package that translates Wolfram Language functions into C++ code and generate dynamic libraries that can be called in Wolfram Language. 
 
 The primary usage of MathCompile is to speed up the execution of *Wolfram Language* code, similar to the [built-in compiler](https://reference.wolfram.com/language/guide/CodeCompilation.html). Compared to the built-in compiler, MathCompile supports functional programming much better, and it implements all supported functions so that the compiled functions do not depend on the *Wolfram* run-time library to run. 
 
-## When to use MathCompile
+# When to use MathCompile
 
 Here are some scenarios where you should consider using MathCompile: 
 - This part of the code is a performance bottleneck;
@@ -18,7 +18,7 @@ And here are some scenarios where you cannot/do not need to use MathCompile:
 - The performance is limited by the functions highly optimized already, e.g. matrix multiplication;
 - Compilation does not provide a speed-up according to tests.
 
-## How to use
+# How to use
 
 See the [Guide](https://github.com/njpipeorgan/MathCompile/wiki/Guide).
 
