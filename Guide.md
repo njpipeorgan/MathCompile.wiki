@@ -161,6 +161,6 @@ Module[{g, x = 3}, g = Module[{y = 4}, x + y &]; g[]]
 ```
 In the definition of function `g`, local variable `y` was referred, but when `g[]` is called, `y` has been invalidated. A simple fix to this issue is to pull `y` out of the local scope: 
 ```
-Module[{g, x = 3, y = 4}, g = x + y &; g[]]
+Module[{g, x = 3, y = 4}, g = x + y &; g[]]  (* good *)
 ```
 
