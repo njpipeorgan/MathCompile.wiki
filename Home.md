@@ -41,7 +41,10 @@ MathCompile is still in a very early stage, where a lot of functionalities are t
 - **Import and export functions** \
   Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
 
-- **Interacting with the kernel**
+- **Parallelization** \
+  Parallelization can greatly improve the performance of listable functions and `Dot`, while `ParallelTable` and `ParallelMap`, etc. are harder to implement correctly. 
+
+- **Interacting with the kernel** \
   The built-in compiler (with `CompilationTarget->"C"`) is able to call a not-compilable function, which is useful when a necessary function happens to be missing. In addition, supporting `Print` or `Echo` is useful. 
 
 - **More data structures?** \
