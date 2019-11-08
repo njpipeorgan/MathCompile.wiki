@@ -58,9 +58,9 @@ Three commonly used types &mdash; `Integer`, `Real` and `Complex` &mdash; are al
 
 The function `Typed` is used to specify the type of function arguments. For example, 
 ```
-Function[{Typed[x, {Integer}]}, ...]
+Function[{Typed[x, {Integer, 2}]}, ...]
 ```
-denotes a function taking a matrix of integers named `x` as its argument.
+denotes a function taking a matrix (rank-2 array) of integers named `x` as its argument.
 
 # Scoping
 
