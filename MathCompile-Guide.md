@@ -1,10 +1,10 @@
 # Contents
 
-1. [Basic usage](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide/basic-usage)
-2. [Types](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide/types)
-3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide/scoping)
-4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide/functions)
-5. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide/caveats)
+1. [Basic usage](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide#basic-usage)
+2. [Types](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide#types)
+3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide#scoping)
+4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide#functions)
+5. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/MathCompile-Guide#caveats)
 
 # Basic usage
 
