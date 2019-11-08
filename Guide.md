@@ -126,7 +126,15 @@ ArcTan[#1, #2] &  (* OK *)
 
 # Caveats
 
-### 1. Avoid signed integer overflow
+### 1. Arrays must be rectangular
+
+**Example**
+```
+f = CompileToBinary[Function[{}, Table[Range[i], {i, 5}]]]
+```
+Attempting to create a ragged array causes run-time error. 
+
+### 2. Avoid signed integer overflow
 
 **Example**
 ```
@@ -134,7 +142,7 @@ f = CompileToBinary[Function[{Typed[x, Integer]}, x + 1]];
 ```
 `f[10]` evaluates to 11, but the behavior of `f[2^63 - 1]` is undefined. 
 
-### 2. The evaluation order of function arguments is generally unspecified
+### 3. The evaluation order of function arguments is generally unspecified
 
 **Example**
 ```
@@ -142,7 +150,7 @@ f = CompileToBinary[Function[{}, Module[{y = 0}, {y += 5, y *= 5}; y]]]
 ```
 The order of evaluating `y += 5` and `y *= 5` is not specified; `f[]` may gives either 5 or 25. 
 
-### 3. Avoid reading or writing an invalidated variable
+### 4. Avoid reading or writing an invalidated variable
 
 **Example**
 ```
