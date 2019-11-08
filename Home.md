@@ -22,6 +22,29 @@ And here are some scenarios where you cannot/do not need to use MathCompile:
 
 See the [Guide](https://github.com/njpipeorgan/MathCompile/wiki/Guide).
 
+# What to expect
 
+MathCompile is still in a very early stage, where a lot of functionalities are to be implemented. Here is a *incomplete* list of what will possibly be added. 
+
+- **More functions** (for completeness) \
+  `SameQ`, `UnsameQ`, `Partition`, `FreeQ`, `MemberQ`, `Position`, `Cases`, `Delete`, `Insert`, `Inner`, `Outer`, `ReplacePart`, and a few more.
+
+- **Helpful compilation error messages** \
+  Currently, the error messages directly comes from `CreateLibrary`. Parsing the output from the C++ compilers and locating the error is possible and will be implemented. 
+
+- **Helpful Run-time error messages** \
+  Currently, all run-time errors are caught and returned as library function error. Showing a detail description will be added, but locating an error is hard. 
+
+- **Inlining arrays** \
+  Array constants should be able to pulled into a compiled function. Since compiling `List` with numerous arguments is not ideal, special treatments are necessary. 
+
+- **Import and export functions** \
+  Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
+
+- **Interacting with the kernel**
+  The built-in compiler (with `CompilationTarget->"C"`) is able to call a not-compilable function, which is useful when a necessary function happens to be missing. In addition, supporting `Print` or `Echo` is useful. 
+
+- **More data structures?** \
+  Supporting sparse array might not be worthwhile, but `Association` (as `std::map`) has the potential of performance improvement. 
 
 
