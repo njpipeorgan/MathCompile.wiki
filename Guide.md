@@ -1,10 +1,16 @@
 # Contents
 
+1. [Installation](https://github.com/njpipeorgan/MathCompile/wiki/Guide#installation)
 1. [Basic usage](https://github.com/njpipeorgan/MathCompile/wiki/Guide#basic-usage)
 2. [Types](https://github.com/njpipeorgan/MathCompile/wiki/Guide#types)
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
 5. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+
+# Installation
+
+1. Clone the repository to local machine;
+2. Load the package file by `Get[ "<path-to-package>/MathCompile.wl" ]`.
 
 # Basic usage
 
