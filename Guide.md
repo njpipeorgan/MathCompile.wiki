@@ -73,27 +73,27 @@ denotes a function taking a matrix (rank-2 array) of integers named `x` as its a
 
 # Scoping
 
-*Wolfram Language* has two scoping mechanisms: lexical and dynamic scoping, of which MathCompile only support lexical scoping using `Module`. A module creates a scope; local variables that are introduced will be invalidated by the end of the current scope.
+*Wolfram Language* has two scoping mechanisms: lexical and dynamic scoping, of which MathCompile only support lexical scoping using `Module`. A module creates a scope; local variables can be introduced within the scope, then they are invalidated at the end of the scope.
 
-Note that a local variable must be initialized before use. It is recommended that local variables are initialized at the beginning of a module, either by value or using `Typed` with a specifier. 
+Note that a local variable must be initialized before use. It is recommended that local variables are initialized at the beginning of a module, either by value or using `Typed` with a type specifier: 
 ```
-Module[{x = 2}, ...]                (* OK, x is an integer: 2 *)
+Module[{x = 2}, ...]                (* OK, x is integer 2 *)
 Module[{y = Typed[{Real, 1}]}, ...] (* OK, y is an empty list of reals *)
 Module[{z}, Sin[z]]                 (* error, z is used before initialization *)
 ```
 
-The initialization of local variables can be delayed, but it must be one of the compound expressions in the module. A common case is that the initialization of one variable depends on another. For example, 
+The initialization of local variables can be delayed, but it must be one of the compound expressions in the module. A common cause of the delay is that the initialization of one variable depends on another. For example, 
 ```
-Module[{x, y}, x = 3; y = Range[x]; ...]      (* OK *)
-Module[{x, y}, x = 3; Sin[y = Range[x]]; ...] (* error *)
+Module[{x = 3, y}, y = x^2; ...]      (* OK, y is initialized *)
+Module[{x = 3, y}, Sin[y = x^2]; ...] (* error, not a proper initialization *)
 ```
 
 # Functions
 
 The functions nested in the body of the compiled function do not need to have the types of their arguments specified. For example, the two snippets below are equivalent: 
 ```
-Module[{f = Function[{x}, x^2]}, f[5.5]]  (* OK *)
-Module[{f = #^2 &}, f[5.5]]               (* OK *)
+Module[{f = Function[{Typed[x, Real]}, x^2]}, f[5.5]]  (* OK *)
+Module[{f = #^2 &}, f[5.5]]                            (* OK *)
 ```
 
 ## Functions as values
