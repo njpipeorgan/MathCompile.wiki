@@ -1,0 +1,150 @@
+# Contents
+
+1. Basic usage
+2. Compilable symbols
+3. Types
+4. Scoping
+5. Functions
+6. Caveats
+
+# Basic usage
+
+A *Wolfram Language* function that can be compiled should be a function with zero or more formal parameters:
+```
+Function[{<arg1>, <arg2>, ...}, <body>]
+```
+Each argument of the function should have its type specified by `Typed[<name>, <type>]`. The body of the function is an expression consist of: 
+- [compilable constants or functions](https://github.com/njpipeorgan/MathCompile/wiki/Compilable-Constants-and-Functions), 
+- function arguments and local variables, and
+- integral or floating-point literals, such as `2` or `-3.1`. 
+
+For example, 
+```
+Function[{Typed[x, Integer], Typed[y, Integer]}, x + y]
+```
+is effectively the native `Plus` function for two integers. Note that when the function is called in its uncompiled form, *Mathematica* will ignore type specifications. 
+
+The function `CompileToCode` compiles a *Wolfram Language* function to a string of C++ code, e.g.
+```
+CompileToCode[Function[{Typed[x, Integer]}, x + 1]]
+```
+evaluates to
+```c++
+auto main_function(const int64_t& v11) {
+    return wl::val(wl::plus(WL_PASS(v11), int64_t(1)));
+}
+```
+The function `CompileToBinary`, [requiring a C++ compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler), compiles a function to binary and load it into the current session as a library function, e.g.
+```
+CompileToCode[Function[{Typed[x, Integer]}, x + 1]]
+```
+It can be called like normal functions when arguments of correct types are supplied, e.g.
+```
+%[5]  (* gives 6 *)
+```
+
+# Types
+
+The following table shows the types supported by MathCompile, and how the types are represented:
+
+| Type     | Width | Type specifier |
+|----------|-------|----------------|
+| Boolean  |       | `"Boolean"`    |
+| Integer  | 8-bit<br>16-bit<br>32-bit<br>64-bit | `"Integer8"`, `"UnsignedInteger8"`<br>`"Integer16"`, `"UnsignedInteger16"`<br>`"Integer32"`, `"UnsignedInteger32"`<br>`"Integer64"`, `"UnsignedInteger64"` |
+| Real     | single precision<br>double precision | `"Real32"`<br>`"Real64"` |
+| Complex  | single precision<br>double precision | `"ComplexReal32"`<br>`"ComplexReal64"` |
+| Array    |       | `{<type>,<rank>}` |
+
+Three commonly used types &mdash; `Integer`, `Real` and `Complex` &mdash; are aliases of `"Integer64"`, `"Real64"` and `"ComplexReal64"`.
+
+The function `Typed` is used to specify the type of function arguments. For example, 
+```
+Function[{Typed[x, {Integer}]}, ...]
+```
+denotes a function taking a matrix of integers named `x` as its argument.
+
+# Scoping
+
+*Wolfram Language* has two scoping mechanisms: lexical and dynamic scoping, of which MathCompile only support lexical scoping using `Module`. A module creates a scope; local variables that are introduced will be invalidated by the end of the current scope.
+
+Note that a local variable must be initialized before use. It is recommended that local variables are initialized at the beginning of a module, either by value or using `Typed` with a specifier. 
+```
+Module[{x = 2}, ...]                (* OK, x is an integer: 2 *)
+Module[{y = Typed[{Real, 1}]}, ...] (* OK, y is an empty list of reals *)
+Module[{z}, Sin[z]]                 (* error, z is used before initialization *)
+```
+
+The initialization of local variables can be delayed, but it must be one of the compound expressions in the module. A common case is that the initialization of one variable depends on another. For example, 
+```
+Module[{x, y}, x = 3; y = Range[x]; ...]      (* OK *)
+Module[{x, y}, x = 3; Sin[y = Range[x]]; ...] (* error *)
+```
+
+# Functions
+
+The functions nested in the body of the compiled function do not need to have the types of their arguments specified. For example, the two snippets below are equivalent: 
+```
+Module[{f = Function[{x}, x^2]}, f[5.5]]  (* OK *)
+Module[{f = #^2 &}, f[5.5]]               (* OK *)
+```
+
+## Functions as values
+
+When compiled, the functions can be used as values in most cases: 
+```
+Module[{f, g}, f = #^2 &; g = f; ...]  (* OK *)
+```
+They can also be returned by divergent code paths, the code compiles when the types from both paths is consistent: 
+```
+Module[{f = If[Pi > 3, # + 1 &, Sin[#] &]}, f[1.6]]  (* OK *)
+Module[{f = If[Pi > 3, # + 1 &, Sin[#] &]}, f[1]]    (* error *)
+```
+
+## Slot and SlotSequence
+
+Both `Slot` and `SlotSequence` can be compiled with a few restrictions. When the arguments of a function is denoted by slots, it can take an arbitrary number of arguments, e.g. 
+```
+(#1 + #2 &)[3, 4, 5]      (* OK; 5 is ignored *)
+(#1 + #2 &) @@ Range[5]   (* OK; 3, 4, 5 are ignored *)
+```
+A restriction is that recursive functions are not compilable, i.e. using `#0` or referring to the name of the function, e.g.
+```
+Module[{f = If[# == 1, 1, # #0[# - 1]] &}, ...]   (* error *)
+Module[{f}, f = If[# == 1, 1, # f[# - 1]] &; ...] (* error *)
+```
+`SlotSequence` are designed to be used as the argument of variadic functions, such as `List`, `Plus`, and `BitXor`. Some of the native functions may take different number of arguments, such as `Range` and `ArcTan`, but `SlotSequence` cannot be used with them. For example, 
+```
+ArcTan[##1] &     (* error *)
+ArcTan[#1] &      (* OK *)
+ArcTan[#1, #2] &  (* OK *)
+```
+
+# Caveats
+
+### 1. Avoid signed integer overflow
+
+**Example**
+```
+f = CompileToBinary[Function[{Typed[x, Integer]}, x + 1]];
+```
+`f[10]` evaluates to 11, but the behavior of `f[2^63 - 1]` is undefined. 
+
+### 2. The evaluation order of function arguments is generally unspecified
+
+**Example**
+```
+f = CompileToBinary[Function[{}, Module[{y = 0}, {y += 5, y *= 5}; y]]]
+```
+The order of evaluating `y += 5` and `y *= 5` is not specified; `f[]` may gives either 5 or 25. 
+
+### 3. Avoid reading or writing an invalidated variable
+
+**Example**
+```
+Module[{g, x = 3}, g = Module[{y = 4}, x + y &]; g[]]
+```
+In the definition of function `g`, local variable `y` was referred, but when `g[]` is called, `y` has been invalidated. A simple fix to this issue is to pull `y` out of the local scope: 
+```
+Module[{g, x = 3, y = 4}, g = x + y &; g[]]
+```
+
