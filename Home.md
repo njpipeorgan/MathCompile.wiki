@@ -18,11 +18,6 @@ And here are some scenarios where you cannot/do not need to use MathCompile:
 - The performance is limited by the functions highly optimized already, e.g. matrix multiplication;
 - Compilation does not provide a speed-up according to tests.
 
-## How to install
-
-1. Clone the repository to local machine, with the path to the package begin `"<some-path>/MathCompile.wl"` ;
-2. Load the package by `Get["<some-path>/MathCompile.wl"]` .
-
 ## How to use
 
 See the [Guide](https://github.com/njpipeorgan/MathCompile/wiki/Guide).
