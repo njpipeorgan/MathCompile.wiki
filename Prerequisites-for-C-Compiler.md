@@ -2,14 +2,14 @@ MathCompile depends on a C++ compiler that supports C++17 standard to compile *W
 
 # Unix-like
 
-## GCC 7 or higher
+### GCC 7 or higher
 
 To manually switch to GCC, 
 ```
 CCompilerDriver`$CCompiler = CCompilerDriver`GCCCompiler`GCCCompiler;
 ```
 
-## Clang 4 or higher
+### Clang 4 or higher
 
 To enable Clang on Linux, set `$CCompiler` with the installation path and specify the compiler name, e.g.
 ```
@@ -20,7 +20,7 @@ CCompilerDriver`$CCompiler = {
 };
 ```
 
-## Intel C++ Compiler 19 or higher
+### Intel C++ Compiler 19 or higher
 
 Intel C++ compiler is freely available to students and open source contributors, [Intel Parallel Studio XE](https://software.intel.com/en-us/parallel-studio-xe).
 
@@ -34,7 +34,7 @@ CCompilerDriver`$CCompiler = {
 
 # Windows
 
-## Microsoft Visual C++ 19.20 or higher
+### Microsoft Visual C++ 19.20 or higher
 
 MSVC is available as part of [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/). MSVC 19.20 corresponds to the initial version of Visual Studio 2019. Alternatively, build tools for Visual Studio (available [here](https://visualstudio.microsoft.com/downloads/)) can be installed without the IDE. 
 
@@ -47,7 +47,7 @@ CCompilerDriver`$CCompiler = {
 };
 ```
 
-## Mingw-w64
+### Mingw-w64
 
 [Mingw-w64](http://mingw-w64.org) supports GCC on Windows for x86-64 targets. It is freely available through [SourceForge](https://sourceforge.net/projects/mingw-w64/).
 
