@@ -109,6 +109,7 @@ f1=CompileToBinary[f0];
 f2=Compile[{{x,_Integer,1}},Max@Table[Times@@x[[i;;i+12]],{i,1,Length[x]-12}]];
 ```
 Note: the 1000-digit number is represented as a list of integers. 
+
 Source: Project Euler #8
 
 ### Special Pythagorean triplet
@@ -140,6 +141,7 @@ f2=Ordering[Compile[{{x,_Integer}},
   Table[Module[{n=1,g=i},While[g>1,++n;g=If[OddQ[g],3g+1,Quotient[g,2]];];n],{i,x}]][#],-1]&;
 ```
 Note: all three implementations do not use dynamic programming. 
+
 Source: Project Euler #14
 
 ### Digit fifth powers
@@ -154,6 +156,7 @@ f2=Compile[{},Total@Table[Module[{sum=0,g=i},
   While[g>0,sum+=Mod[g,10]^5;g=Quotient[g,10];];If[i==sum,i,0]],{i,2,999999}]];
 ```
 Note: `IntegerDigits` is not compilable by `Compile`, so its implementation is different. 
+
 Source: Project Euler #30
 
 
