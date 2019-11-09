@@ -24,7 +24,7 @@ See the [Guide](https://github.com/njpipeorgan/MathCompile/wiki/Guide).
 
 # How is the performance
 
-See [Performance Comparison](https://github.com/njpipeorgan/MathCompile/wiki/Performance-Comparison) between compiled and not compiled functions on a few interesting problems from Project Euler.
+See [Performance Tests](https://github.com/njpipeorgan/MathCompile/wiki/Performance-Tests) on some small-scale test cases. The comparisons between MathCompile and the built-in compiler can also be found.
 
 # What to expect
 
