@@ -125,6 +125,8 @@
 - LessEqual
 - Equal
 - Unequal
+- SameQ
+- UnsameQ
 ### Integral
 - EvenQ
 - OddQ
