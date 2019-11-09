@@ -84,6 +84,8 @@
 - OrderedQ
 - Sort
 - Union
+- RotateLeft
+- RotateRight
 ### Arithmetic
 - Plus
 - Subtract
