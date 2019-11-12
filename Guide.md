@@ -21,7 +21,7 @@ A *Wolfram Language* function that can be compiled should be a function with zer
 Function[{<arg1>, <arg2>, ...}, <body>]
 ```
 Each argument of the function should have its type specified by `Typed[<name>, <type>]`. The body of the function is an expression consist of: 
-- [compilable constants or functions](https://github.com/njpipeorgan/MathCompile/wiki/Compilable-Constants-and-Functions), 
+- constants or [compilable functions](https://github.com/njpipeorgan/MathCompile/wiki/Compilable-Functions), 
 - function arguments or local variables, and
 - integral or floating-point literals, such as `2` or `-3.1`. 
 
