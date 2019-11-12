@@ -86,6 +86,7 @@
 - Union
 - RotateLeft
 - RotateRight
+- Position
 ### Arithmetic
 - Plus
 - Subtract
