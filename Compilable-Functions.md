@@ -1,18 +1,4 @@
-# Constants
-### Numerical
-- Pi
-- E
-- Degree
-- EulerGamma
-- I
-### Other
-- Null
-- All
-- True
-- False
-
-# Functions
-### Procedual programming
+## Procedual programming
 - Set
 - Module
 - If
@@ -31,7 +17,7 @@
 - PreDecrement
 - AppendTo
 - PrependTo
-### Functional programming
+## Functional programming
 - Function
 - Apply
 - Map
@@ -52,7 +38,7 @@
 - AllTrue
 - AnyTrue
 - NoneTrue
-### List
+## List
 - List
 - Dimensions
 - Length
@@ -87,12 +73,12 @@
 - RotateLeft
 - RotateRight
 - Position
-### Arithmetic
+## Arithmetic
 - Plus
 - Subtract
 - Times
 - Divide
-### Complex number
+## Complex number
 - Complex
 - Re
 - Im
@@ -130,14 +116,14 @@
 - Unequal
 - SameQ
 - UnsameQ
-### Integral
+## Integral
 - EvenQ
 - OddQ
 - Divisible
 - Fibonacci
 - LucasL
 - IntegerDigits (partial)
-### Elementary
+## Elementary
 - Exp
 - Log
 - Log10
@@ -174,14 +160,14 @@
 - InverseHaversine
 - Gudermannian
 - InverseGudermannian
-### Special
+## Special
 - Gamma (partial)
 - LogGamma (partial)
 - Erf
 - Erfc
 - Beta (partial)
 - Zeta (partial)
-### Logical/Bit
+## Logical/Bit
 - Not
 - And
 - Or
@@ -196,7 +182,7 @@
 - BitOr
 - BitXor
 - BitLength
-### Random
+## Random
 - RandomInteger
 - RandomReal
 - RandomComplex
