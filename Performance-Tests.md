@@ -29,7 +29,7 @@ The overhead of each function call is nearly uniform across different functions 
 | Problem                     | Not compiled | Built-in compiler | MathCompile      |
 |-----------------------------|--------------|-------------------|------------------|
 | Mandelbrot set              | 254 ms       | 60 ms (4x)        | 4.7 ms (54x)     |
-| fannkuch-redux              | 36 μs        | 1.80 μs (20x)     | 0.097 μs (370x)  |
+| fannkuch-redux              | 36 μs        | 1.80 μs (20x)     | 0.135 μs (270x)  |
 | Multiples of 3 and 5        | 620 μs       | 26.8 μs (23x)     | 1.38 μs (450x)   |
 | Sum square difference       | 14.1 μs      | 0.083 μs (170x)   | 0.071 μs (200x)  |
 | Largest product in a series | 356 μs       | 123 μs (3x)       | 25.9 μs (14x)    |
