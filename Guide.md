@@ -137,7 +137,7 @@ The compilation errors are divided into two categories:
 
 Here are some examples of the errors. 
 
-### 1. Syntax and semantics
+## Syntax and semantics
 
 ```
 CompileToCode[Function[{}, Table[i + j]]];
@@ -164,7 +164,7 @@ CompileToCode[Function[{x}, Dot[x, x]]];
 ```
 **Explanation:** The argument types of the main function must be specified. In this case, if the input to this function is a list of real numbers, declare `{Typed[x, {Real, 1}]}` instead of `{x}`.
 
-### 2. Overload resolution and type errors
+## Overload resolution and type errors
 
 ```
 CompileToBinary[Function[{}, Module[{x = 5}, x = Sin[x]]]];
