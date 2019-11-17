@@ -10,8 +10,16 @@
 
 # Installation
 
-1. Clone the repository to local machine;
-2. Load the package file by `Get[ "<path-to-package>/MathCompile.wl" ]`.
+1. Clone the repository to local machine.
+
+2. Start *Mathematica*, and choose **File | Install...** to open the **Install Wolfram System Item** panel. 
+
+3. Select **Application** for the type of item to install, and select **From Directory...** for the source. Open the directory you cloned named MathCompile. 
+
+To load the package, execute
+```
+<<MathCompile`
+```
 
 # Basic usage
 
