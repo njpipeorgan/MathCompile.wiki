@@ -5,6 +5,7 @@
 2. [Types](https://github.com/njpipeorgan/MathCompile/wiki/Guide#types)
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
+5. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
 5. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
@@ -126,6 +127,80 @@ ArcTan[##1] &     (* error *)
 ArcTan[#1] &      (* OK *)
 ArcTan[#1, #2] &  (* OK *)
 ```
+
+# Compilation Errors
+
+The compilation errors are divided into two categories:
+
+- syntactic and semantic errors, issued in *Wolfram Language* &rarr; C++ stage; 
+- overload resolution and type errors, issued in C++ &rarr; binary stage. 
+
+Here are some examples of the errors. 
+
+### 1. Syntax and semantics
+
+```
+CompileToCode[Function[{}, Table[i + j]]];
+  syntax::bad: Table[Plus[i,j]] does not have a correct syntax for Table.
+```
+**Explanation:** Functions with iterators such as Table and Sum require a certain syntax, including how to specify the iterators.
+
+```
+CompileToCode[Function[{}, Range[5] += 1]];
+  syntax::bad: AddTo[Range[5],1] does not have a correct syntax for AddTo.
+```
+**Explanation:** A function that changes any of its argument requires that argument to be modifiable, but `Range[5]` is not. 
+
+```
+CompileToCode[Function[{}, Module[{x}, x + 1]]];
+  semantics::noinit: Variable x is declared but not initialized.
+  semantics::badref: Variable x is referenced before initialization.
+```
+**Explanation:** A variable must be initialized in order to be used. In this case, an initialization `x = 0` will fix the issue. 
+
+```
+CompileToCode[Function[{x}, Dot[x, x]]];
+  codegen::notype: One or more arguments of the main function is declared without types.
+```
+**Explanation:** The argument types of the main function must be specified. In this case, if the input to this function is a list of real numbers, declare `{Typed[x, {Real, 1}]}` instead of `{x}`.
+
+### 2. Overload resolution and type errors
+
+```
+CompileToBinary[Function[{}, Module[{x = 5}, x = Sin[x]]]];
+  cxx::error:
+    ...[List[],Module[List[Set[x,5]],Set[x,Sin[x]]]]...
+                                     ∧
+    The type of the source cannot be converted to that of the target.
+```
+**Explanation:** Each variable can only have one type. `Sin[x]` gives a real number and it cannot be assigned back to `x`.
+
+```
+CompileToBinary[Function[{}, Range[10][[;; 2.5]]]];
+  cxx::error:
+    ..unction[List[],Part[Range[10],Span[1,2.5]]]...
+                                    ∧
+            The arguments should be integers.
+```
+**Explanation:** `Span` specifications can only be integers.
+
+```
+CompileToBinary[Function[{}, Sin[1, 2, 3]]];
+  cxx::error:
+    ...Function[List[],Sin[1,2,3]]...
+                       ∧
+    no matching function for call to 'sin(int64_t, int64_t, int64_t)'
+```
+**Explanation:** Each function has its requirements for arguments (`Sin` can only take one numerical argument). When a function is called with some inappropriate argument types, the compiler is unable to resolve it. 
+
+```
+CompileToBinary[Function[{}, Nest[List, {1}, 3]]];
+  cxx::error:
+    ...Function[List[],Nest[List,List[1],3]]...
+                       ∧
+    The type should be consistent when the function is applied repeatedly.
+```
+**Explanation:** The return type of a function is determined at compile time. Applying `List` repeatedly on a variable does not give a consistent type.
 
 # Caveats
 
