@@ -73,6 +73,7 @@
 - RotateLeft
 - RotateRight
 - Position
+- Cases
 ## Arithmetic
 - Plus
 - Subtract
