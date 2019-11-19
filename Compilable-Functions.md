@@ -3,6 +3,8 @@
 - Module
 - If
 - Do
+- For
+- While
 - Break (partial)
 - Scan
 - Sum
