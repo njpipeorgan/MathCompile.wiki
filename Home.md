@@ -31,7 +31,7 @@ See [Performance Tests](https://github.com/njpipeorgan/MathCompile/wiki/Performa
 MathCompile is still in a very early stage, where a lot of functionalities are to be implemented. Here is a *incomplete* list of what will possibly be added. 
 
 - **More functions** (for completeness) \
-  `Partition`, `FreeQ`, `MemberQ`, `Delete`, `Insert`, `Inner`, `Outer`, `ReplacePart`, and a few more.
+  `Partition`, `Delete`, `Insert`, `Inner`, `Outer`, `ReplacePart`, and a few more.
 
 - **Helpful Run-time error messages** \
   Currently, all run-time errors are caught and returned as library function error. Showing a detail description will be added.
