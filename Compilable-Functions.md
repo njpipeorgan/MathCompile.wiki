@@ -58,6 +58,7 @@
 - Total
 - Mean
 - Dot
+- Inner
 - Reverse
 - ArrayReshape
 - First
