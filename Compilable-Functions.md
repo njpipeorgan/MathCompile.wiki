@@ -21,6 +21,8 @@
 - PrependTo
 ## Functional programming
 - Function
+- Slot
+- SlotSequence
 - Apply
 - Map
 - MapThread
