@@ -119,15 +119,10 @@ Module[{f = If[Pi > 3, # + 1 &, Sin[#] &]}, f[1]]    (* error *)
 
 ## Slot and SlotSequence
 
-Both `Slot` and `SlotSequence` can be compiled with a few restrictions. When the arguments of a function is denoted by slots, it can take an arbitrary number of arguments, e.g. 
+`Slot` can be compiled except for `#0`
 ```
 (#1 + #2 &)[3, 4, 5]      (* OK; 5 is ignored *)
 (#1 + #2 &) @@ Range[5]   (* OK; 3, 4, 5 are ignored *)
-```
-A restriction is that recursive functions are not compilable, i.e. using `#0` or referring to the name of the function, e.g.
-```
-Module[{f = If[# == 1, 1, # #0[# - 1]] &}, ...]   (* error *)
-Module[{f}, f = If[# == 1, 1, # f[# - 1]] &; ...] (* error *)
 ```
 `SlotSequence` are designed to be used as the argument of variadic functions, such as `List`, `Plus`, and `BitXor`. Some of the native functions may take different number of arguments, such as `Range` and `ArcTan`, but `SlotSequence` cannot be used with them. For example, 
 ```
@@ -135,6 +130,26 @@ ArcTan[##1] &     (* error *)
 ArcTan[#1] &      (* OK *)
 ArcTan[#1, #2] &  (* OK *)
 ```
+
+## Recursive functions
+
+Recursive functions can be defined in two steps:
+ 1. declare the type of the function in the form of `{<argument types>} → <return type>`; 
+ 2. set the definition of the function. 
+
+For example, factorial takes an integer and returns an integer, so it can be defined as
+```
+Module[{f = Typed[{Integer} → Integer]}
+  f = If[# == 1, 1, # f[# - 1]] &;
+  f[10]    (* gives 3628800 *)
+]
+```
+
+As a guideline, a recursive function is favored in these conditions: 
+ 1. the algorithm is naturally recursive and a recursive definition greatly reduces complexity;
+ 2. the depth of recursion is relatively small especially arrays are defined inside the function so that [stack overflow](https://en.wikipedia.org/wiki/Stack_overflow) is unlikely to occur.
+
+Otherwise, employ a iterative definition of the function instead.
 
 # Compilation Errors
 
