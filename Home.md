@@ -36,9 +36,6 @@ MathCompile is still in a very early stage, where a lot of functionalities are t
 - **Helpful Run-time error messages** \
   Currently, all run-time errors are caught and returned as library function error. Showing a detail description will be added.
 
-- **Inlining arrays** \
-  Array constants should be able to pulled into a compiled function. Since compiling `List` with numerous arguments is not ideal, special treatments are necessary. 
-
 - **Import and export functions** \
   Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
 
