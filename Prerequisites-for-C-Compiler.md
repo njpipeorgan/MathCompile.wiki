@@ -9,7 +9,7 @@ To manually switch to GCC,
 CCompilerDriver`$CCompiler = CCompilerDriver`GCCCompiler`GCCCompiler;
 ```
 
-### Clang 4 or higher
+### Clang 5 or higher
 
 To enable Clang on Linux, set `$CCompiler` with the installation path and specify the compiler name, e.g.
 ```
