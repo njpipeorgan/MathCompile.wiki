@@ -6,8 +6,7 @@
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
 5. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
-6. [Runtime Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#runtime-errors)
-7. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+6. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
 
