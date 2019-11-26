@@ -6,7 +6,8 @@
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
 5. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
-5. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+6. [Runtime Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#runtime-errors)
+7. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
 
@@ -158,8 +159,6 @@ The compilation errors are divided into two categories:
 - syntactic and semantic errors, issued in *Wolfram Language* &rarr; C++ stage; 
 - overload resolution and type errors, issued in C++ &rarr; binary stage. 
 
-Here are some examples of the errors. 
-
 ## Syntax and semantics
 
 ```
@@ -188,6 +187,8 @@ CompileToCode[Function[{x}, Dot[x, x]]];
 **Explanation:** The argument types of the main function must be specified. In this case, if the input to this function is a list of real numbers, declare `{Typed[x, {Real, 1}]}` instead of `{x}`.
 
 ## Overload resolution and type errors
+
+These errors are given by the C++ compiler, and they are formatted and forwarded by MathCompile. Be aware that the error message is always accurate but the location of the error is estimated and can be inaccurate.
 
 ```
 CompileToBinary[Function[{}, Module[{x = 5}, x = Sin[x]]]];
