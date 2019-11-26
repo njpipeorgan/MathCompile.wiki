@@ -33,9 +33,6 @@ MathCompile is still in a very early stage, where a lot of functionalities are t
 - **More functions** (for completeness) \
   `Partition`, `Delete`, `Insert`, `Outer`, `ReplacePart`, and a few more.
 
-- **Helpful Run-time error messages** \
-  Currently, all run-time errors are caught and returned as library function error. Showing a detail description will be added.
-
 - **Import and export functions** \
   Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
 
