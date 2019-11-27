@@ -195,3 +195,7 @@
 - RandomReal
 - RandomComplex
 - RandomChoice (partial)
+## Input and output
+- Print
+- Echo
+- EchoFunction
