@@ -61,6 +61,7 @@
 - Mean
 - Dot
 - Inner
+- Tr
 - Reverse
 - ArrayReshape
 - First
