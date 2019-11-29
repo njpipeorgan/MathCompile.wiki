@@ -40,7 +40,7 @@ MathCompile is still in a very early stage, where a lot of functionalities are t
   Parallelization can greatly improve the performance of listable functions and `Dot`, while `ParallelTable` and `ParallelMap`, etc. are harder to implement correctly. 
 
 - **Interacting with the kernel** \
-  The built-in compiler (with `CompilationTarget->"C"`) is able to call a not-compilable function, which is useful when a necessary function happens to be missing. In addition, supporting `Print` or `Echo` is useful. 
+  The built-in compiler (with `CompilationTarget->"C"`) is able to call a not-compilable function, which is useful when a necessary function happens to be missing.
 
 - **More data structures?** \
   Supporting sparse array might not be worthwhile, but `Association` (as `std::map`) has the potential of performance improvement. 
