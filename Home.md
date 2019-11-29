@@ -31,7 +31,7 @@ See [Performance Tests](https://github.com/njpipeorgan/MathCompile/wiki/Performa
 MathCompile is still in a very early stage, where a lot of functionalities are to be implemented. Here is a *incomplete* list of what will possibly be added. 
 
 - **More functions** (for completeness) \
-  `Partition`, `Outer`, `ReplacePart`, `DeleteCases`, `RandomVariate`, and a few more.
+  `Partition`, `Outer`, `ReplacePart`, `RandomVariate`, and a few more.
 
 - **Import and export functions** \
   Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
