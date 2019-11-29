@@ -56,6 +56,8 @@
 - Span
 - Append
 - Prepend
+- Insert
+- Delete
 - Join
 - Total
 - Mean
