@@ -82,6 +82,7 @@
 - RotateRight
 - Position
 - Cases
+- DeleteCases
 - FreeQ
 - MemberQ
 ## Arithmetic
