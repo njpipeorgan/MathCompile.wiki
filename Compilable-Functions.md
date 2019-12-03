@@ -5,7 +5,7 @@
 - Do
 - For
 - While
-- Break (partial)
+- Break
 - Scan
 - Sum
 - Product
@@ -198,7 +198,7 @@
 - RandomInteger
 - RandomReal
 - RandomComplex
-- RandomChoice (partial)
+- RandomChoice
 ## Input and output
 - Print
 - Echo
