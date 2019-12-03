@@ -199,6 +199,8 @@
 - RandomReal
 - RandomComplex
 - RandomChoice
+- RandomVariate (partial)
+- UniformDistribution (partial)
 ## Input and output
 - Print
 - Echo
