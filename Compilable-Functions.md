@@ -199,8 +199,23 @@
 - RandomReal
 - RandomComplex
 - RandomChoice
-- RandomVariate (partial)
-- UniformDistribution (partial)
+- RandomVariate
+- UniformDistribution
+- ChiSquareDistribution
+- NormalDistribution
+- LogNormalDistribution
+- CauchyDistribution
+- StudentTDistribution
+- FRatioDistribution
+- ExponentialDistribution
+- PoissonDistribution
+- BernoulliDistribution
+- GammaDistribution (partial)
+- WeibullDistribution
+- ExtremeValueDistribution
+- GeometricDistribution
+- BinomialDistribution
+- NegativeBinomialDistribution
 ## Input and output
 - Print
 - Echo
