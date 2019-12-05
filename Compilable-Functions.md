@@ -199,6 +199,7 @@
 - RandomReal
 - RandomComplex
 - RandomChoice
+- RandomSample
 - RandomVariate
 - UniformDistribution
 - ChiSquareDistribution
