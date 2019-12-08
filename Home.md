@@ -33,8 +33,6 @@ MathCompile is still in a very early stage, where a lot of functionalities are t
 - **More functions** (for completeness) \
   `Partition`, `Outer`, `ReplacePart`, and a few more.
 
-- **Detect Abort[]**
-
 - **Import and export functions** \
   Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
 
