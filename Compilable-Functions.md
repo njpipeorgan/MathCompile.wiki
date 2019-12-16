@@ -6,6 +6,7 @@
 - For
 - While
 - Break
+- Pause
 - Scan
 - Sum
 - Product
@@ -65,6 +66,7 @@
 - Inner
 - Tr
 - Reverse
+- Partition (partial)
 - ArrayReshape
 - First
 - Last
