@@ -196,6 +196,8 @@
 - BitOr
 - BitXor
 - BitLength
+- BitShiftLeft
+- BitShiftRight
 ## Random
 - RandomInteger
 - RandomReal
