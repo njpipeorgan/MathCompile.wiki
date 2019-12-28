@@ -65,7 +65,7 @@
 - Dot
 - Inner
 - Tr
-- Reverse
+- Reverse (partial)
 - Partition (partial)
 - ArrayReshape
 - First
