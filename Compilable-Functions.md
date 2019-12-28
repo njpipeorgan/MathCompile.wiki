@@ -80,8 +80,8 @@
 - OrderedQ
 - Sort
 - Union
-- RotateLeft
-- RotateRight
+- RotateLeft (partial)
+- RotateRight (partial)
 - Position
 - Cases
 - DeleteCases
