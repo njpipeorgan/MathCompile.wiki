@@ -16,6 +16,8 @@
 
 3. Select **Application** for the type of item to install, and select **From Directory...** for the source. Open the MathCompile directory. 
 
+4. Configure the C++ compiler (see [Prerequisites for C++ Compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)).
+
 To load the package, execute
 ```
 <<MathCompile`
