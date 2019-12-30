@@ -38,9 +38,9 @@ CCompilerDriver`$CCompiler = {
 
 [Mingw-w64](http://mingw-w64.org) supports GCC on Windows for x86-64 targets. It is freely available through [SourceForge](https://sourceforge.net/projects/mingw-w64/).
 
-During the installation, choose 7 or higher for Version, `x86_64` for Architecture, and `posix` for Threads. Be aware that the installation path should *not* contain spaces. 
+After downloading the MinGW-W64 Online Installer from [SourceForge](https://sourceforge.net/projects/mingw-w64/files/), run the installer, choose 7 or higher for (GCC) Version, `x86_64` for Architecture, and `posix` for Threads. Be aware that the installation path should *not* contain spaces. 
 
-With a installation path of `C:\mingw-w64`, set `$CCompiler` as follows: 
+With a installation path (destination folder) of `C:\mingw-w64\`, set `$CCompiler` as follows: 
 ```
 CCompilerDriver`$CCompiler = {
   "Compiler" -> CCompilerDriver`GenericCCompiler`GenericCCompiler,
