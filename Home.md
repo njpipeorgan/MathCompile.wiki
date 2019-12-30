@@ -30,19 +30,9 @@ See [Performance Tests](https://github.com/njpipeorgan/MathCompile/wiki/Performa
 
 MathCompile is still in a very early stage, where a lot of functionalities are to be implemented. Here is a *incomplete* list of what will possibly be added. 
 
-- **More functions** (for completeness) \
-  `Outer`, `ReplacePart`, and a few more.
-
-- **Import and export functions** \
-  Import and export of binary data and tables of numbers can be built into the compiler without too much effort.
-
-- **Parallelization** \
-  Parallelization can greatly improve the performance of listable functions and `Dot`, while `ParallelTable` and `ParallelMap`, etc. are harder to implement correctly. 
-
-- **Interacting with the kernel** \
-  The built-in compiler (with `CompilationTarget->"C"`) is able to call a not-compilable function, which is useful when a necessary function happens to be missing.
-
-- **More data structures?** \
-  Supporting sparse array might not be worthwhile, but `Association` (as `std::map`) has the potential of performance improvement. 
+- import and export functions
+- performance improvements (parallelization, vectorization)
+- interacting with the kernel
+- more data structures
 
 
