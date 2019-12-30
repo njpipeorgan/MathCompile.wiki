@@ -34,19 +34,6 @@ CCompilerDriver`$CCompiler = {
 
 # Windows
 
-### Microsoft Visual C++ 19.20 or higher
-
-MSVC is available as part of [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/). MSVC 19.20 corresponds to the initial version of Visual Studio 2019. Alternatively, build tools for Visual Studio (available [here](https://visualstudio.microsoft.com/downloads/)) can be installed without the IDE. 
-
-To manually switch to MSVC, set `$CCompiler` with the installation path, e.g.
-```
-CCompilerDriver`$CCompiler = {
-  "Compiler" -> CCompilerDriver`VisualStudioCompiler`VisualStudioCompiler,
-  "CompilerInstallation" ->
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community"
-};
-```
-
 ### Mingw-w64
 
 [Mingw-w64](http://mingw-w64.org) supports GCC on Windows for x86-64 targets. It is freely available through [SourceForge](https://sourceforge.net/projects/mingw-w64/).
@@ -59,4 +46,17 @@ CCompilerDriver`$CCompiler = {
   "Compiler" -> CCompilerDriver`GenericCCompiler`GenericCCompiler,
   "CompilerInstallation" -> "C:\\mingw-w64\\mingw64\\bin",
   "CompilerName" -> "g++.exe"};
+```
+
+### Microsoft Visual C++ 19.20 or higher
+
+MSVC is available as part of [Microsoft Visual Studio](https://visualstudio.microsoft.com/vs/). MSVC 19.20 corresponds to the initial version of Visual Studio 2019. Alternatively, build tools for Visual Studio (available [here](https://visualstudio.microsoft.com/downloads/)) can be installed without the IDE. 
+
+To manually switch to MSVC, set `$CCompiler` with the installation path, e.g.
+```
+CCompilerDriver`$CCompiler = {
+  "Compiler" -> CCompilerDriver`VisualStudioCompiler`VisualStudioCompiler,
+  "CompilerInstallation" ->
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community"
+};
 ```
