@@ -10,11 +10,11 @@
 
 # Installation
 
-1. Clone the repository to local machine.
+1. Download the package from the [latest release](https://github.com/njpipeorgan/MathCompile/releases) and uncompress the archive. 
 
 2. Start *Mathematica*, and choose **File | Install...** to open the **Install Wolfram System Item** panel. 
 
-3. Select **Application** for the type of item to install, and select **From Directory...** for the source. Open the directory you cloned named MathCompile. 
+3. Select **Application** for the type of item to install, and select **From Directory...** for the source. Open the MathCompile directory. 
 
 To load the package, execute
 ```
