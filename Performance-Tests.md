@@ -8,9 +8,9 @@ The test cases are took from two sources:
 
 ## Environment
 
-- Operating System: Windows 10
-- Compiler: GCC 8.1
-- Processor: Intel Coffee Lake @ ~3.9GHz
+- Operating System: Ubuntu 18.04
+- Compiler: GCC 7.4
+- Processor: Intel Coffee Lake @ ~4.3GHz
 - Mathematica: v12.0
 
 ## Implementation and timing notices
@@ -28,14 +28,14 @@ The overhead of each function call is nearly uniform across different functions 
 
 | Problem                     | Not compiled | Built-in compiler | MathCompile      |
 |-----------------------------|--------------|-------------------|------------------|
-| Mandelbrot set              | 254 ms       | 60 ms (4x)        | 3.2 ms (79x)     |
-| fannkuch-redux              | 36 μs        | 1.80 μs (20x)     | 0.135 μs (270x)  |
+| Mandelbrot set              | 254 ms       | 17 ms (15x)       | 3.2 ms (79x)     |
+| fannkuch-redux              | 36 μs        | 1.38 μs (26x)     | 0.135 μs (270x)  |
 | Multiples of 3 and 5        | 620 μs       | 26.8 μs (23x)     | 1.38 μs (450x)   |
-| Sum square difference       | 14.1 μs      | 0.083 μs (170x)   | 0.071 μs (200x)  |
-| Largest product in a series | 356 μs       | 123 μs (3x)       | 25.9 μs (14x)    |
-| Special Pythagorean triplet | 4.2 s        | 0.90 s (5x)       | 0.43 s (10x)     |
-| Longest Collatz sequence    | 8.7 s        | 7.0 s (1.2x)      | 0.233 s (37x)    |
-| Digit fifth powers          | 2.08 s       | 0.230 s (9x)      | 0.034 s (61x)    |
+| Sum square difference       | 14.1 μs      | 0.16 μs (87x)     | 0.071 μs (200x)  |
+| Largest product in a series | 356 μs       | 107 μs (3x)       | 25.9 μs (14x)    |
+| Special Pythagorean triplet | 316 ms       | 780 μs (400x)     | 197 μs (1600x)   |
+| Longest Collatz sequence    | 6.4 s        | 3.5 s (1.8x)      | 0.185 s (35x)    |
+| Digit fifth powers          | 1.52 s       | 0.190 s (8x)      | 0.035 s (43x)    |
 
 # Code
 
@@ -134,8 +134,8 @@ f0=Function[{Typed[x,Integer]},
 
 f1=CompileToBinary[f0];
 
-f2=Ordering[Compile[{{x,_Integer}},
-  Table[Module[{n=1,g=i},While[g>1,++n;g=If[OddQ[g],3g+1,Quotient[g,2]];];n],{i,x}]][#],-1]&;
+f2=Ordering[#,-1]&@*Evaluate[Compile[{{x,_Integer}},
+  Table[Module[{n=1,g=i},While[g>1,++n;g=If[OddQ[g],3g+1,Quotient[g,2]];];n],{i,x}]]];
 ```
 Note: all three implementations do not use dynamic programming. 
 
