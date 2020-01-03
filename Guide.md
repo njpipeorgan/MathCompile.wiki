@@ -10,11 +10,9 @@
 
 # Installation
 
-1. Download the package from the [latest release](https://github.com/njpipeorgan/MathCompile/releases) and uncompress the archive. 
+1. You can find the lastest releases of MathCompile on the [Releases](https://github.com/njpipeorgan/MathCompile/releases) page.
 
-2. Start *Mathematica*, and choose **File | Install...** to open the **Install Wolfram System Item** panel. 
-
-3. Select **Application** for the type of item to install, and select **From Directory...** for the source. Open the MathCompile directory. 
+2. Install the package by executing the command using `PacletInstall`.
 
 To load and test the package, execute
 ```
@@ -23,7 +21,7 @@ CompileToCode[Function[{Typed[x, Integer]}, x + 2]]
 ```
 It should output a C++ function as a string. 
 
-4. Setup a C++ compiler (see [Prerequisites for C++ Compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)).
+3. Setup a C++ compiler (see [Prerequisites for C++ Compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)).
 
 # Basic usage
 
