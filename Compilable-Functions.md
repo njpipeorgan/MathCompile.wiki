@@ -177,7 +177,7 @@
 - Gudermannian
 - InverseGudermannian
 ## Special
-- Gamma
+- Gamma (partial)
 - LogGamma (partial)
 - Erf
 - Erfc
