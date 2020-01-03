@@ -1,6 +1,8 @@
 MathCompile depends on a C++ compiler that supports C++17 standard to compile *Wolfram Language* functions to machine code. 
 
-The compiler used is often chosen automatically, but it can be overridden by ``CCompilerDriver`$CCompiler``; see the [Documentation](https://reference.wolfram.com/language/CCompilerDriver/ref/$CCompiler.html) for more information. To make the configurations permanent, you can add them to the initialization file `$BaseDirectory/Kernel/init.m`.
+The C++ compiler is platform dependent. On Unix-like systems, compatible GCC or Clang has usually been installed and *Mathmatica* should be able to find the compiler automatically, but the settings can be overridden by ``CCompilerDriver`$CCompiler`` following the [instructions below](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#unix-like). On Windows, you need to install GCC through [MinGW-w64](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#mingw-w64) or install [Microsoft Visual C++ compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#microsoft-visual-c-1920-or-higher), if you do not have one of them. 
+
+To make the configurations on `$CCompiler` permanent, you can add the command to the initialization file `$BaseDirectory/Kernel/init.m`.
 
 # Unix-like
 
