@@ -136,6 +136,8 @@
 - Divisible
 - Fibonacci
 - LucasL
+- Factorial
+- Factorial2
 - IntegerDigits (partial)
 ## Elementary
 - Exp
