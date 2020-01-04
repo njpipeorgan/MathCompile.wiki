@@ -6,7 +6,8 @@
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
 5. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
-6. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+6. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
+7. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
 
@@ -72,7 +73,7 @@ The following table shows the types supported by MathCompile, and how the types 
 | Integer  | 8-bit<br>16-bit<br>32-bit<br>64-bit | `"Integer8"`, `"UnsignedInteger8"`<br>`"Integer16"`, `"UnsignedInteger16"`<br>`"Integer32"`, `"UnsignedInteger32"`<br>`"Integer64"`, `"UnsignedInteger64"` |
 | Real     | single precision<br>double precision | `"Real32"`<br>`"Real64"` |
 | Complex  | single precision<br>double precision | `"ComplexReal32"`<br>`"ComplexReal64"` |
-| Array    |       | `{<type>,<rank>}` |
+| Array    |       | `{<Type>,<Rank>}` |
 
 Three commonly used types &mdash; `Integer`, `Real` and `Complex` &mdash; are aliases of `"Integer64"`, `"Real64"` and `"ComplexReal64"`.
 
@@ -226,6 +227,125 @@ CompileToBinary[Function[{}, Nest[List, {1}, 3]]];
     The type should be consistent when the function is applied repeatedly.
 ```
 **Explanation:** The return type of a function is determined at compile time. Applying `List` repeatedly on a variable does not give a consistent type.
+
+# Working with C++
+
+Since MathCompile implements all supported functions in C++, the generated code can be used with other C++ code without the existence of Wolfram runtime libraries or installing Mathematica. 
+
+## A simple example
+
+The implementation of functions comes with MathCompile as a header-only library, which is located in [MathCompile/IncludeFiles](https://github.com/njpipeorgan/MathCompile/tree/master/IncludeFiles). You need to download the source code of MathCompile or clone the repository and provide that to the C++ compiler later. 
+
+First, we transform a function that calculates the sum of the first *n* positive integers squared.
+```
+CompileToCode@Function[{Typed[n, Integer]}, Sum[i^2, {i, n}]]
+```
+gives the function in C++ as a string:
+```c++
+auto main_function(const int64_t& v38) {
+    return wl::val(wl::clause_sum([&](auto&& v37, auto&&...) {
+        return wl::val(wl::power(WL_PASS(v37), wl::const_int<2>{}));
+    },wl::var_iterator(WL_PASS(v38))));
+}
+```
+Then we wrap it with some code handling input and output: 
+```c++
+#include <cstdlib>
+#include <iostream>
+#include "math_compile.h"
+
+auto main_function(const int64_t& v12) {
+    return wl::val(wl::clause_sum([&](auto&& v11, auto&&...) {
+        return wl::val(wl::power(WL_PASS(v11), wl::const_int<2>{}));
+    },wl::var_iterator(WL_PASS(v12))));
+}
+
+int main(int argc, char* argv[]) {
+    if (argc <= 1)  // no argument provided
+        return 1;
+    int64_t n = std::atoi(argv[1]);  // read the argument
+    auto result = main_function(n);  // call the function
+    std::cout << result << '\n';     // print the result
+    return 0;
+}
+```
+Now we compile the source file above, called `source.cpp`, using GCC.
+```shell
+$ g++ -std=c++1z -I<path-to-MathCompile>/IncludeFiles -o example source.cpp
+```
+where `<path-to-MathCompile>` should be replaced by the path to the package and `-std=c++1z` or other equivalent flags is necessary to specify the C++17 standard.
+
+Finally, we run the program: 
+```
+$ ./example 10
+```
+
+## C++ types
+
+Each compilable type in *Wolfram Language* corresponds to a type in C++. They are summarized below. 
+
+| *Wolfram Language*        | C++                       | Comment                        |
+|---------------------------|---------------------------|--------------------------------|
+| type of `Null`            | `wl::void_type`           | an empty class                 |
+| `"Boolean"`               | `wl::boolean`             | convertible from and to `bool` |
+| `"Integer<n>"`            | `int<n>_t`                | *n* can be 8, 16, 32, or 64    |
+| `"UnsignedInteger<n>"`    | `uint<n>_t`               | *n* can be 8, 16, 32, or 64    |
+| `"Real64"`                | `double`                  |                                |
+| `"Real32"`                | `float`                   |                                |
+| `"ComplexReal64"`         | `wl::complex<double>`     | same as `std::complex<double>` |
+| `"ComplexReal32"`         | `wl::complex<float>`      | same as `std::complex<float>`  |
+| `{<Type>, <Rank>}`        | `wl::ndarray<Type, Rank>` | multi-dimensional array        |
+
+## Interact with wl::ndarray
+
+`wl::ndarray` is a multi-dimensional array type corresponds to `PackedArray` and `NumericArray` in *Wolfram Language*.
+
+### Construction
+
+`wl::ndarray<Type,Rank>` can be constructed from its dimensions (typed `std::array<size_t, Rank>`) and one of the following:
+1. a value (fill the array by this value);
+3. an initializer list (fill the array by the contents in the list);
+2. a pair of iterators (fill the array by the contents in `[iter1, iter2)`);
+4. an [rvalue](https://en.cppreference.com/w/cpp/language/value_category#rvalue) `std::vector` (fill the array by the contents in the vector).
+
+Arrays `x1` through `x4` below are initialized by these four methods respectively. 
+```c++
+wl::ndarray<int, 1> x1({5}, 12);
+wl::ndarray<int, 2> x2({3, 2}, {1, 2, 3, 4, 5, 6});
+std::vector<int> vec{1, 2, 3, 4};
+wl::ndarray<int, 2> x3({2, 2}, std::begin(vec), std::end(vec));
+wl::ndarray<int, 2> x4({2, 2}, std::move(vec));
+```
+
+### Member functions
+
+Member functions that are commonly used are as follows. 
+
+| Function signature                      | Purpose                            |
+|-----------------------------------------|------------------------------------|
+| `std::array<size_t, Rank> dims() const` | dimensions of the array            |
+| `size_t size() const`                   | flattened size of the array        |
+| `Type* data()`                          | pointer to the first element       |
+| `const Type* data() const`              | const pointer to the first element |
+| `void copy_to(Iterator iter) const`     | copy the elements to `iter`        |
+| `void copy_from(Iterator iter)`         | copy the elements from `iter`      |
+
+### Accessing elements
+
+`wl::part` can be used to access elements in an array efficiently. `wl::part` uses 1-based indexing by default:
+```c++
+auto list = wl::range(5);   // {1, 2, 3, 4, 5}
+int& x = wl::part(list, 3); // x equals 3
+x = -3;                     // changes 3 to -3 in list
+```
+`wl::part` can take multiple indices to extract elements from multi-dimensional arrays:
+```c++
+wl::part(a, 2, 4, -1);  // means a[[4, 5, -1]] in Wolfram Language
+```
+0-based indexing is specified by `wl::cidx`, e.g.
+```c++
+int x = wl::part(wl::range(5), wl::cidx(3)); // x equals 4
+```
 
 # Caveats
 
