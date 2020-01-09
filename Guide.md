@@ -73,9 +73,10 @@ The following table shows the types supported by MathCompile, and how the types 
 | Integer  | 8-bit<br>16-bit<br>32-bit<br>64-bit | `"Integer8"`, `"UnsignedInteger8"`<br>`"Integer16"`, `"UnsignedInteger16"`<br>`"Integer32"`, `"UnsignedInteger32"`<br>`"Integer64"`, `"UnsignedInteger64"` |
 | Real     | single precision<br>double precision | `"Real32"`<br>`"Real64"` |
 | Complex  | single precision<br>double precision | `"ComplexReal32"`<br>`"ComplexReal64"` |
+| String   |       | `"String"`     |
 | Array    |       | `{<Type>,<Rank>}` |
 
-Three commonly used types &mdash; `Integer`, `Real` and `Complex` &mdash; are aliases of `"Integer64"`, `"Real64"` and `"ComplexReal64"`.
+Three commonly used types &mdash; `Integer`, `Real`, `Complex`, and `String` &mdash; are aliases of `"Integer64"`, `"Real64"`, `"ComplexReal64"` and `"String"`.
 
 The function `Typed` is used to specify the type of function arguments. For example, 
 ```
@@ -294,6 +295,7 @@ Each compilable type in *Wolfram Language* corresponds to a type in C++. They ar
 | `"Real32"`                | `float`                   |                                |
 | `"ComplexReal64"`         | `wl::complex<double>`     | same as `std::complex<double>` |
 | `"ComplexReal32"`         | `wl::complex<float>`      | same as `std::complex<float>`  |
+| `"String"`                | `wl::string`              | UTF-8 string                   |
 | `{<Type>, <Rank>}`        | `wl::ndarray<Type, Rank>` | multi-dimensional array        |
 
 ## Interact with wl::ndarray
