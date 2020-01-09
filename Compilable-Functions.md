@@ -223,6 +223,10 @@
 - GeometricDistribution
 - BinomialDistribution
 - NegativeBinomialDistribution
+## String
+- StringLength
+- StringJoin
+- StringTake (partial)
 ## Input and output
 - Print
 - Echo
