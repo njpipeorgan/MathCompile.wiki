@@ -227,6 +227,7 @@
 - StringLength
 - StringJoin
 - StringTake (partial)
+- RegularExpression
 ## Input and output
 - Print
 - Echo
