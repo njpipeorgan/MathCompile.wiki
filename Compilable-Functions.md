@@ -228,7 +228,39 @@
 - StringJoin
 - StringTake (partial)
 - RegularExpression
+- StringMatchQ (partial)
+- StringCases (partial)
+- StringReplace (partial)
+- StringCount (partial)
 ## Input and output
 - Print
 - Echo
 - EchoFunction
+## Compilable Constants
+- Null
+- I
+- All
+- True
+- False
+- String
+- Pi
+- E
+- Degree
+- GoldenRatio
+- GoldenAngle
+- EulerGamma
+- Catalan
+- Glaisher
+- Khinchin
+- Whitespace
+- NumberString
+- WordCharacter
+- DigitCharacter
+- HexadecimalCharacter
+- WhitespaceCharacter
+- PunctuationCharacter
+- WordBoundary
+- StartOfLine
+- EndOfLine
+- StartOfString
+- EndOfString
