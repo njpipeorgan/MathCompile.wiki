@@ -227,11 +227,28 @@
 - StringLength
 - StringJoin
 - StringTake (partial)
-- RegularExpression
 - StringMatchQ (partial)
 - StringCases (partial)
 - StringReplace (partial)
 - StringCount (partial)
+- StringSplit (partial)
+## String Patterns
+- RegularExpression
+- StringExpression
+- Pattern
+- Blank
+- BlankSequence
+- BlankNullSequence
+- Alternatives
+- Repeated
+- RepeatedNull
+- Except
+- Longest
+- Shortest
+- RuleDelayed
+- Condition (partial)
+- PatternTest (partial)
+- StringPattern`PatternConvert
 ## Input and output
 - Print
 - Echo
