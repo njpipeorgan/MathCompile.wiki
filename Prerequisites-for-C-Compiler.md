@@ -26,6 +26,8 @@ CCompilerDriver`$CCompiler = {
 };
 ```
 
+Apple Clang is the default compiler on macOS. It will be detected automatically without configuring `$CCompiler`.
+
 ### Intel C++ Compiler 19 or higher
 
 Intel C++ compiler is freely available to students and open source contributors, [Intel Parallel Studio XE](https://software.intel.com/en-us/parallel-studio-xe).
