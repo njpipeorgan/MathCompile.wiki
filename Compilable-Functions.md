@@ -181,8 +181,8 @@
 - LogGamma (partial)
 - Erf
 - Erfc
-- Beta (partial)
-- Zeta (partial)
+- Beta (partial, not supported with Apple Clang)
+- Zeta (partial, not supported with Apple Clang)
 ## Logical/Bit
 - Not
 - And
