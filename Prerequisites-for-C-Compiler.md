@@ -2,7 +2,7 @@ MathCompile depends on a C++ compiler that supports C++17 standard to compile *W
 
 The C++ compiler is platform dependent.
 - On Unix-like systems, compatible GCC or Clang may have been installed already and *Mathmatica* should be able to find it automatically, but the default settings can be overridden by ``CCompilerDriver`$CCompiler`` following the [instructions below](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#unix-like).
-- On Windows, you need to install GCC through [MinGW-w64](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#mingw-w64) or install [Microsoft Visual C++ compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#microsoft-visual-c-1920-or-higher), if you do not have one of them. 
+- On Windows, you need to install GCC through [MinGW-w64](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#mingw-w64) or install [Microsoft Visual C++ compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler#microsoft-visual-c-1920-or-higher), if you do not have either of them. 
 
 To make the configurations on `$CCompiler` permanent, you can add the command to the initialization file `$BaseDirectory/Kernel/init.m`.
 
