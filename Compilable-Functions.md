@@ -248,6 +248,11 @@
 - RuleDelayed
 - Condition (partial)
 - PatternTest (partial)
+- LetterQ (partial)
+- DigitQ
+- UpperCaseQ (partial)
+- LowerCaseQ (partial)
+- PrintableASCIIQ
 - StringPattern`PatternConvert
 ## Input and output
 - Print
