@@ -277,6 +277,7 @@
 - Whitespace
 - NumberString
 - WordCharacter
+- LetterCharacter
 - DigitCharacter
 - HexadecimalCharacter
 - WhitespaceCharacter
