@@ -156,19 +156,19 @@ As a guideline, a recursive function is favored in these conditions:
 
 Otherwise, employ a iterative definition of the function instead.
 
-# String patterns
+# String Patterns
 
-String patterns are the only places where pattern matching functions are supported. There are few restrictions on string patterns and the related functions:
+String patterns are the only places where pattern matching functions are supported. There are a few restrictions on string patterns and the related functions:
 1. Regular expression cannot be mixed with patterns; 
 2. `RuleDelayed` has the same meaning as `Rule`; 
 3. The right hand side of a `Rule` can only be a string pattern; 
 4. `Overlaps` and `IgnoreCases` are not supported as for now. 
 
-Internally, a string pattern needs to be compiled to a regular expression before being used. In order to avoid compiling the same string pattern multiple times, you can create a compiled string expression by assigning it to a variable. For example, 
+Internally, a string pattern needs to be compiled to a regular expression object before being used. In order to avoid compiling the same string pattern multiple times, you can explicitly create a compiled string expression by assigning it to a variable. For example, 
 ```
 Module[{p = "a"~~_~~"b"}, ...]
 ```
-compiles the pattern once and it can be used multiple times in the `Module`.
+compiles the pattern `p` once and it can be used multiple times in the `Module`.
 
 
 # Compilation Errors
