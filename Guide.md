@@ -5,6 +5,7 @@
 2. [Types](https://github.com/njpipeorgan/MathCompile/wiki/Guide#types)
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
+4. [String Patterns](https://github.com/njpipeorgan/MathCompile/wiki/Guide#string-patterns)
 5. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
 6. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
 7. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
@@ -154,6 +155,21 @@ As a guideline, a recursive function is favored in these conditions:
  2. the depth of recursion is relatively small especially arrays are defined inside the function so that [stack overflow](https://en.wikipedia.org/wiki/Stack_overflow) is unlikely to occur.
 
 Otherwise, employ a iterative definition of the function instead.
+
+# String patterns
+
+String patterns are the only places where pattern matching functions are supported. There are few restrictions on string patterns and the related functions:
+1. Regular expression cannot be mixed with patterns; 
+2. `RuleDelayed` has the same meaning as `Rule`; 
+3. The right hand side of a `Rule` can only be a string pattern; 
+4. `Overlaps` and `IgnoreCases` are not supported as for now. 
+
+Internally, a string pattern needs to be compiled to a regular expression before being used. In order to avoid compiling the same string pattern multiple times, you can create a compiled string expression by assigning it to a variable. For example, 
+```
+Module[{p = "a"~~_~~"b"}, ...]
+```
+compiles the pattern once and it can be used multiple times in the `Module`.
+
 
 # Compilation Errors
 
@@ -318,6 +334,10 @@ std::vector<int> vec{1, 2, 3, 4};
 wl::ndarray<int, 2> x3({2, 2}, std::begin(vec), std::end(vec));
 wl::ndarray<int, 2> x4({2, 2}, std::move(vec));
 ```
+
+## String patterns
+
+Functions that involve string patterns, e.g. `StringMatchQ`, `StringReplace`, etc., depend on [PCRE2](https://www.pcre.org/current/doc/html/) library. MathCompile package includes precompiled PCRE2 for several platforms in the `LibraryResources` folder. If these functions are used in C++ source code, the library must be provided during linking. 
 
 ### Member functions
 
