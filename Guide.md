@@ -161,8 +161,9 @@ Otherwise, employ a iterative definition of the function instead.
 String patterns are the only places where pattern matching functions are supported. There are a few restrictions on string patterns and the related functions:
 1. Regular expression cannot be mixed with patterns; 
 2. `RuleDelayed` has the same meaning as `Rule`; 
-3. The right hand side of a `Rule` can only be a string pattern; 
-4. `Overlaps` and `IgnoreCases` are not supported as for now. 
+3. The right hand side of a `Rule` can only be a string pattern;
+4. Functions that return a list of strings can only take one string as their first arguments;
+5. `Overlaps` and `IgnoreCases` are not supported as for now.
 
 Internally, a string pattern needs to be compiled to a regular expression object before being used. In order to avoid compiling the same string pattern multiple times, you can explicitly create a compiled string expression by assigning it to a variable. For example, 
 ```
