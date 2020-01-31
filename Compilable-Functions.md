@@ -237,6 +237,8 @@
 - StringCount
 - StringSplit
 - StringPosition
+- Characters
+- CharacterRange
 ## String Patterns
 - RegularExpression
 - StringExpression
