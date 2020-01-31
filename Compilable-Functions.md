@@ -236,6 +236,7 @@
 - StringReplace
 - StringCount
 - StringSplit
+- StringPosition
 ## String Patterns
 - RegularExpression
 - StringExpression
