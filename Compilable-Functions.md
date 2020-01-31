@@ -226,12 +226,16 @@
 ## String
 - StringLength
 - StringJoin
-- StringTake (partial)
-- StringMatchQ (partial)
-- StringCases (partial)
-- StringReplace (partial)
-- StringCount (partial)
-- StringSplit (partial)
+- StringTake
+- StringMatchQ
+- StringContainsQ
+- StringFreeQ
+- StringStartsQ
+- StringEndsQ
+- StringCases
+- StringReplace
+- StringCount
+- StringSplit
 ## String Patterns
 - RegularExpression
 - StringExpression
