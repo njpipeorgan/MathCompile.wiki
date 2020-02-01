@@ -257,8 +257,8 @@
 - Longest
 - Shortest
 - RuleDelayed
-- Condition (partial)
-- PatternTest (partial)
+- Condition
+- PatternTest
 - LetterQ (partial)
 - DigitQ
 - UpperCaseQ (partial)
