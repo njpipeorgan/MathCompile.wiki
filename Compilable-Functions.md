@@ -239,6 +239,8 @@
 - StringPosition
 - Characters
 - CharacterRange
+- FromCharacterCode
+- ToCharacterCode
 ## String Patterns
 - RegularExpression
 - StringExpression
