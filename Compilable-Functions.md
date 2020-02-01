@@ -87,6 +87,7 @@
 - DeleteCases
 - FreeQ
 - MemberQ
+- Normal
 ## Arithmetic
 - Plus
 - Subtract
