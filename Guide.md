@@ -163,7 +163,7 @@ String patterns are the only places where pattern matching functions are support
 2. `RuleDelayed` has the same meaning as `Rule`; 
 3. The right hand side of a `Rule` can only be a string pattern;
 4. Functions that return a list of strings can only take one string as their first arguments;
-5. `Overlaps` and `IgnoreCases` are not supported as for now.
+5. `Overlaps->True` and `Overlaps->False` are the only options supported.
 
 Internally, a string pattern needs to be compiled to a regular expression object before being used. In order to avoid compiling the same string pattern multiple times, you can explicitly create a compiled string expression by assigning it to a variable. For example, 
 ```
