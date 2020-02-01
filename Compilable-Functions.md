@@ -238,6 +238,7 @@
 - StringCount
 - StringSplit
 - StringPosition
+- StringRiffle
 - Characters
 - CharacterRange
 - FromCharacterCode
