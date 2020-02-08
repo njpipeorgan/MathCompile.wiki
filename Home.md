@@ -30,7 +30,6 @@ See [Performance Tests](https://github.com/njpipeorgan/MathCompile/wiki/Performa
 
 MathCompile is still in a very early stage, where a lot of functionalities are to be implemented. Here is a *incomplete* list of what will possibly be added. 
 
-- import and export functions
 - performance improvements (parallelization, vectorization)
 - interacting with the kernel
 - more data structures
