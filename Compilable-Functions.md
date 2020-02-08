@@ -269,6 +269,21 @@
 - Print
 - Echo
 - EchoFunction
+- OpenRead
+- OpenWrite
+- OpenAppend
+- Close
+- StreamPosition
+- SetStreamPosition
+- Read
+- ReadLine
+- ReadString
+- Write
+- WriteLine
+- WriteString
+- BinaryRead
+- BinaryReadList
+- BinaryWrite
 ## Compilable Constants
 - Null
 - I
