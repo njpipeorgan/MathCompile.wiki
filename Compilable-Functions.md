@@ -284,6 +284,8 @@
 - BinaryRead
 - BinaryReadList
 - BinaryWrite
+- Import (binary data & numerical tables)
+- Export (binary data & numerical tables)
 ## Compilable Constants
 - Null
 - I
