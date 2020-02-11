@@ -278,6 +278,7 @@
 - Read
 - ReadLine
 - ReadString
+- ReadList
 - Write
 - WriteLine
 - WriteString
