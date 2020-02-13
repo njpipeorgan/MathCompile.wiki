@@ -158,7 +158,7 @@ Note: `IntegerDigits` is not compilable by `Compile`, so its implementation is d
 
 Source: Project Euler #30
 
-# Import a numerical array
+### Import a numerical array
 
 Import a 1000x1000 numerical array in TSV format. The elements are double-precision numbers distributed uniformly on log scale between 10<sup>-15</sup> and 10<sup>15</sup>.
 ```
@@ -167,7 +167,7 @@ f0 = Function[{file},Import[file,"TSV"]];
 f1 = CompileToBinary[Function[{Typed[file,String]},Import[file,{"TSV","Real64"}]]];
 ```
 
-# Export a numerical array
+### Export a numerical array
 
 Export a 1000x1000 numerical array in TSV format. 
 ```
