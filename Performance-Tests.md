@@ -2,7 +2,7 @@
 
 ## Test cases
 
-The test cases are took from two sources: 
+The test cases are took mainly from two sources: 
 1. [Project Euler](https://projecteuler.net/about), featuring interesting mathematical and programming problems. The problems can often achieve significant performance improvements from compilation. 
 2. [The computer language benchmarks game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/), featuring toy benchmark programs. The benchmark problems are closer to the use cases for compilation in real life. 
 
@@ -36,6 +36,8 @@ The overhead of each function call is nearly uniform across different functions 
 | Special Pythagorean triplet | 316 ms       | 780 μs (400x)     | 197 μs (1600x)   |
 | Longest Collatz sequence    | 6.4 s        | 3.5 s (1.8x)      | 0.185 s (35x)    |
 | Digit fifth powers          | 1.52 s       | 0.190 s (8x)      | 0.035 s (43x)    |
+| Import a numerical array    | 1.22 s       |                   | 0.544 s (2.2x)   |
+| Export a numerical array    | 4.23 s       |                   | 0.537 s (8x)     |
 
 # Code
 
@@ -156,7 +158,21 @@ Note: `IntegerDigits` is not compilable by `Compile`, so its implementation is d
 
 Source: Project Euler #30
 
+# Import a numerical array
 
+Import a 1000x1000 numerical array in TSV format. The elements are double-precision numbers distributed uniformly on log scale between 10<sup>-15</sup> and 10<sup>15</sup>.
+```
+f0 = Function[{file},Import[file,"TSV"]];
 
+f1 = CompileToBinary[Function[{Typed[file,String]},Import[file,{"TSV","Real64"}]]];
+```
 
+# Export a numerical array
+
+Export a 1000x1000 numerical array in TSV format. 
+```
+f0 = Function[{Typed[file,String]},Export[file,10.^RandomReal[{-15.,15.},{1000,1000}],"TSV"]];
+
+f1 = CompileToBinary[f0];
+```
 
