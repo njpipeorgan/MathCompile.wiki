@@ -6,9 +6,10 @@
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
 4. [String Patterns](https://github.com/njpipeorgan/MathCompile/wiki/Guide#string-patterns)
-5. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
-6. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
-7. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+5. [Calling Wolfram Kernel and Inline C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#calling-wolfran4m-kernel-and-inline-c)
+6. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
+7. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
+8. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
 
@@ -170,6 +171,9 @@ Internally, a string pattern needs to be compiled to a regular expression object
 Module[{p = "a"~~_~~"b"}, ...]
 ```
 compiles the pattern `p` once and it can be used multiple times in the `Module`.
+
+# Calling Wolfram Kernel and Inline C++
+
 
 
 # Compilation Errors
