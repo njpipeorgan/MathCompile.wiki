@@ -6,7 +6,7 @@
 3. [Scoping](https://github.com/njpipeorgan/MathCompile/wiki/Guide#scoping)
 4. [Functions](https://github.com/njpipeorgan/MathCompile/wiki/Guide#functions)
 4. [String Patterns](https://github.com/njpipeorgan/MathCompile/wiki/Guide#string-patterns)
-5. [Calling Wolfram Kernel and Inline C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#calling-wolfran4m-kernel-and-inline-c)
+5. [Calling Wolfram Kernel and Inline C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#calling-wolfram-kernel-and-inline-c)
 6. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
 7. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
 8. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
@@ -174,7 +174,38 @@ compiles the pattern `p` once and it can be used multiple times in the `Module`.
 
 # Calling Wolfram Kernel and Inline C++
 
+## Calling Wolfram Kernel
 
+Functions that needs to be executed in *Wolfram Language* are represented by `Extern[<function>,<return type>]`.
+
+For example, 
+```
+CompileToBinary@Function[{Typed[x, {Real, 1}]},
+    Extern[AiryAi, Typed[{Real, 1}]][x]
+  ]
+```
+calls the function `AiryAi` in Wolfram Kernel and the return type is `Typed[{Real, 1}]`. 
+
+Another usage of this functionality is to pass variables to the function after being compiled and loaded:
+```
+f = CompileToBinary@Function[{Typed[x, Real]},
+    x + Extern[gety, Typed[Real]][]
+  ];
+gety[] := 5;
+f[10]  // returns 15
+gety[] := 8;
+f[10]  // returns 18
+```
+
+## Inline C++
+
+Within a function to be compiled, a piece of C++ is represented by `CXX["<C++ code>"]`.
+
+For example, 
+```
+CompileToCode@Function[{Typed[x, Real]}, CXX["std::round"][x]]
+```
+calls the function `std::round` in C++, which has a different behavior from `Round` in *Wolfram Language*.
 
 # Compilation Errors
 
