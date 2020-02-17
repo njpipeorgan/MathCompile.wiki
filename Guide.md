@@ -203,9 +203,9 @@ Within a function to be compiled, a piece of C++ is represented by `CXX["<C++ co
 
 For example, 
 ```
-CompileToCode@Function[{Typed[x, Real]}, CXX["std::round"][x]]
+CompileToCode@Function[{Typed[x, Real]}, CXX["std::floor"][x]]
 ```
-calls the function `std::round` in C++, which has a different behavior from `Round` in *Wolfram Language*.
+calls the function `std::floor` in C++, which has a different behavior from `Floor` in *Wolfram Language*.
 
 To access variables, wrap the names of variables with pairs of back-tics. For example, 
 ```
