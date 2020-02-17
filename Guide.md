@@ -207,6 +207,23 @@ CompileToCode@Function[{Typed[x, Real]}, CXX["std::round"][x]]
 ```
 calls the function `std::round` in C++, which has a different behavior from `Round` in *Wolfram Language*.
 
+To access variables, wrap the names of variables with pairs of back-tics. For example, 
+```
+CompileToCode@Function[{Typed[n, Integer]},
+  Module[{x = 1}, CXX["`x` += 5"]; x]]
+]
+```
+compiles to
+```c++
+auto main_function(const int64_t& v38) {
+    return wl::val([&] {
+        auto v37 = wl::val(int64_t(1));
+        v37 += 5;
+        return wl::val(v37);
+    }());
+}
+```
+
 # Compilation Errors
 
 The compilation errors are divided into two categories:
