@@ -59,6 +59,7 @@
 - Prepend
 - Insert
 - Delete
+- ReplacePart
 - Join
 - Total
 - Mean
