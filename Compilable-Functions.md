@@ -178,7 +178,7 @@
 - InverseHaversine
 - Gudermannian
 - InverseGudermannian
-## Special
+## Special functions
 - Gamma (partial)
 - LogGamma (partial)
 - Erf
