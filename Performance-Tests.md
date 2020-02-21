@@ -30,7 +30,7 @@ The overhead of each function call is nearly uniform across different functions 
 |-----------------------------|--------------|-------------------|------------------|
 | Mandelbrot set              | 254 ms       | 17 ms (15x)       | 3.2 ms (79x)     |
 | fannkuch-redux              | 36 μs        | 1.38 μs (26x)     | 0.135 μs (270x)  |
-| Multiples of 3 and 5        | 620 μs       | 26.8 μs (23x)     | 1.38 μs (450x)   |
+| Multiples of 3 and 5        | 620 μs       | 23.3 μs (27x)     | 1.38 μs (450x)   |
 | Sum square difference       | 14.1 μs      | 0.16 μs (87x)     | 0.071 μs (200x)  |
 | Largest product in a series | 356 μs       | 107 μs (3x)       | 25.9 μs (14x)    |
 | Special Pythagorean triplet | 316 ms       | 780 μs (400x)     | 197 μs (1600x)   |
@@ -83,7 +83,7 @@ f0=Function[{Typed[x,Integer]},Total@Select[Range[x],Divisible[#,3]||Divisible[#
 
 f1=CompileToBinary[f0];
 
-f2=Compile[{{x,_Integer}},Sum[If[Mod[i,3]==0||Mod[i,5]==0,1,0],{i,x}]];
+f2=Compile[{{x,_Integer}},Sum[If[Mod[i,3]==0||Mod[i,5]==0,i,0],{i,x}]];
 ```
 Source: Project Euler #1
 
