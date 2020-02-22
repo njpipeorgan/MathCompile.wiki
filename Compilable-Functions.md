@@ -65,6 +65,7 @@
 - Mean
 - Dot
 - Inner
+- Outer
 - Tr
 - Reverse (partial)
 - Partition (partial)
