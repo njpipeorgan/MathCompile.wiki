@@ -45,7 +45,7 @@ For example, the following function is effectively the native `Plus` function fo
 Function[{Typed[x, Integer], Typed[y, Integer]}, x + y]
 ```
 
-## Use compilation
+## CompileToCode
 
 The function `CompileToCode` compiles a *Wolfram Language* function to C++ code, e.g.
 ```
@@ -56,6 +56,9 @@ evaluates to a string:
 auto main_function(const int64_t& v11) {
     return wl::val(wl::plus(WL_PASS(v11), int64_t(1)));
 }
+
+## CompileToBinary
+
 ```
 The function `CompileToBinary` compiles a function to binary and load it into the current session as a library function (it [requires a C++ compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)), e.g.
 ```
