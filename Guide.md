@@ -9,7 +9,7 @@
 5. [Calling Wolfram Kernel and Inline C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#calling-wolfram-kernel-and-inline-c)
 6. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
 7. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
-8. [Options to `CompileToBinary`](https://github.com/njpipeorgan/MathCompile/wiki/Guide#options-to-compiletobinary)
+8. [Options to CompileToBinary](https://github.com/njpipeorgan/MathCompile/wiki/Guide#options-to-compiletobinary)
 9. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
@@ -426,7 +426,7 @@ int x = wl::part(wl::range(5), wl::cidx(3)); // x equals 4
 ```
 
 
-# Options to `CompileToBinary`
+# Options to CompileToBinary
 
 The following options can be given
 
