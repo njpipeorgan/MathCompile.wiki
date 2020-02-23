@@ -62,12 +62,14 @@ auto main_function(const int64_t& v11) {
 
 The function `CompileToBinary` compiles a function to binary and load it into the current session as a library function (it [requires a C++ compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)), e.g.
 ```
-CompileToCode[Function[{Typed[x, Integer]}, x + 1]]
+addone = CompileToCode[Function[{Typed[x, Integer]}, x + 1]]
 ```
 The compiled functions can be called just like normal functions when arguments of correct types are supplied, e.g.
 ```
-%[5]  (* gives 6 *)
+addone[5]  (* gives 6 *)
 ```
+
+If a compiled function needs to be recompiled, it should be unloaded first by `LibraryFunctionUnload`.
 
 # Types
 
