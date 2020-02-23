@@ -224,6 +224,8 @@ auto main_function(const int64_t& v38) {
 }
 ```
 
+If the inlined C++ code depends on external header files or libraries, you can specify them in options `"Includes"` and `"Libraries"` when calling `CompileToBinary`.
+
 # Compilation Errors
 
 The compilation errors are divided into two categories:
