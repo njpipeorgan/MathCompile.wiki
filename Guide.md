@@ -9,7 +9,8 @@
 5. [Calling Wolfram Kernel and Inline C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#calling-wolfram-kernel-and-inline-c)
 6. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
 7. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
-8. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+8. [Options to `CompileToBinary`](https://github.com/njpipeorgan/MathCompile/wiki/Guide#options-to-compiletobinary)
+9. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
 
@@ -423,6 +424,23 @@ wl::part(a, 2, 4, -1);  // means a[[4, 5, -1]] in Wolfram Language
 ```c++
 int x = wl::part(wl::range(5), wl::cidx(3)); // x equals 4
 ```
+
+
+# Options to `CompileToBinary`
+
+The following options can be given
+
+| Option name          | Default value | Meaning                                  |
+|----------------------|---------------|------------------------------------------|
+| "TargetDirectory"    | Automatic     | output directory of the compiled library |
+| "WorkingDirectory"   | Automatic     | directory for temporary files            |
+| "Debug"              | False         | passes debug flags to the C++ compiler   |
+| "MonitorAbort"       | True          | allows interruption by `Abort[]`         |
+| "CompileOptions"     | ""            | options passed to the C++ compiler       |
+| "Includes"           | {}            | additional include files                 |
+| "IncludeDirectories" | {}            | directories for header file lookup       |
+| "Libraries"          | {}            | library dependencies                     |
+| "LibraryDirectories" | {}            | directories for library lookup           |
 
 # Caveats
 
