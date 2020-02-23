@@ -289,6 +289,11 @@
 - BinaryWrite
 - Import (binary data & numerical tables)
 - Export (binary data & numerical tables)
+## MathCompile specific
+- CompileToCode
+- CompileToBinary
+- Extern
+- CXX
 ## Compilable Constants
 - Null
 - I
