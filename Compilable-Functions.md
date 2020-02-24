@@ -95,6 +95,9 @@
 - Subtract
 - Times
 - Divide
+## Statistics
+- Accumulate
+- Differences (partial)
 ## Complex number
 - Complex
 - Re
