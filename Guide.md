@@ -25,7 +25,7 @@ CompileToCode[Function[{Typed[x, Integer]}, x + 2]]
 ```
 It should output a C++ function as a string. 
 
-3. Setup a C++ compiler (see [Prerequisites for C++ Compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)).
+3. Set up a C++ compiler (see [Prerequisites for C++ Compiler](https://github.com/njpipeorgan/MathCompile/wiki/Prerequisites-for-C-Compiler)).
 
 # Basic usage
 
