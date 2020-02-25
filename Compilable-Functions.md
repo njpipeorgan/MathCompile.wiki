@@ -61,12 +61,6 @@
 - Delete
 - ReplacePart
 - Join
-- Total
-- Mean
-- Dot
-- Inner
-- Outer
-- Tr
 - Reverse (partial)
 - Partition (partial)
 - ArrayReshape
@@ -95,9 +89,17 @@
 - Subtract
 - Times
 - Divide
-## Statistics
+## Array math
+- Total
+- Mean
+- Dot
+- Inner
+- Outer
+- Tr
 - Accumulate
-- Differences (partial)
+- Differences
+- Ratios
+- Norm
 ## Complex number
 - Complex
 - Re
