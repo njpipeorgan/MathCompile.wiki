@@ -396,10 +396,6 @@ wl::ndarray<int, 2> x3({2, 2}, std::begin(vec), std::end(vec));
 wl::ndarray<int, 2> x4({2, 2}, std::move(vec));
 ```
 
-## String patterns
-
-Functions that involve string patterns, e.g. `StringMatchQ`, `StringReplace`, etc., depend on [PCRE2](https://www.pcre.org/current/doc/html/) library. MathCompile package includes precompiled PCRE2 for several platforms in the `LibraryResources` folder. If these functions are used in C++ source code, the library must be provided during linking. 
-
 ### Member functions
 
 Member functions that are commonly used are as follows. 
@@ -430,6 +426,9 @@ wl::part(a, 2, 4, -1);  // means a[[4, 5, -1]] in Wolfram Language
 int x = wl::part(wl::range(5), wl::cidx(3)); // x equals 4
 ```
 
+## String patterns
+
+Functions that involve string patterns, e.g. `StringMatchQ`, `StringReplace`, etc., depend on [PCRE2](https://www.pcre.org/current/doc/html/) library. MathCompile package includes precompiled PCRE2 for several platforms in the [MathCompile/LibraryResources](https://github.com/njpipeorgan/MathCompile/tree/master/LibraryResources). If these functions are used in C++ source code, the library must be provided during linking. 
 
 # Options to CompileToBinary
 
