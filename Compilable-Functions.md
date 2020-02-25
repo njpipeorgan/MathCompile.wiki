@@ -100,6 +100,7 @@
 - Differences
 - Ratios
 - Norm
+- Normalize
 ## Complex number
 - Complex
 - Re
