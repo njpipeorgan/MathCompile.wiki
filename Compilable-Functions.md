@@ -101,6 +101,11 @@
 - Ratios
 - Norm
 - Normalize
+- Variance
+- StandardDeviation
+- Standardize
+- Median
+- MeanDeviation
 ## Complex number
 - Complex
 - Re
