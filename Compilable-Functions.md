@@ -128,6 +128,7 @@
 - Sign
 - Clip
 - Chop
+- Threshold
 - Unitize
 - UnitStep
 - Greater
