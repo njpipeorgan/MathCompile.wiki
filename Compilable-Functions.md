@@ -96,6 +96,7 @@
 - Inner
 - Outer
 - Tr
+- Inverse
 - Accumulate
 - Differences
 - Ratios
