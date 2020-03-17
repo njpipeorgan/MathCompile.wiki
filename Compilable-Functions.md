@@ -107,6 +107,7 @@
 - Median
 - MeanDeviation
 - Covariance
+- Correlation
 ## Complex number
 - Complex
 - Re
