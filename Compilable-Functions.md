@@ -106,6 +106,7 @@
 - Standardize
 - Median
 - MeanDeviation
+- Covariance
 ## Complex number
 - Complex
 - Re
