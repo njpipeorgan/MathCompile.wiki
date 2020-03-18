@@ -97,6 +97,8 @@
 - Outer
 - Tr
 - Inverse
+- LinearSolve
+- LeastSquares
 - Accumulate
 - Differences
 - Ratios
