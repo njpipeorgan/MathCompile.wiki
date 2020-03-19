@@ -97,6 +97,7 @@
 - Outer
 - Tr
 - Inverse
+- PseudoInverse
 - LinearSolve
 - LeastSquares
 - Accumulate
