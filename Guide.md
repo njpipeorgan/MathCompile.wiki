@@ -108,6 +108,10 @@ The initialization of local variables can be delayed, but it must be one of the 
 Module[{x = 3, y}, y = x^2; ...]      (* OK, y is initialized *)
 Module[{x = 3, y}, Sin[y = x^2]; ...] (* error, not a proper initialization *)
 ```
+The delay of initialization also applies in multiple-assignment. For example, 
+```
+Module[{lu, p, c}, {lu, p, c} = LUDecomposition[{{1, 1}, {1, 0}}]]
+```
 
 # Functions
 
