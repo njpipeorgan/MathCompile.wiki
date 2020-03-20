@@ -110,7 +110,7 @@ Module[{x = 3, y}, Sin[y = x^2]; ...] (* error, not a proper initialization *)
 ```
 The delay of initialization also applies in multiple-assignment. For example, 
 ```
-Module[{lu, p, c}, {lu, p, c} = LUDecomposition[{{1, 1}, {1, 0}}]]
+Module[{lu, p, c}, {lu, p, c} = LUDecomposition[{{1, 1}, {1, 0}}];]
 ```
 
 # Functions
