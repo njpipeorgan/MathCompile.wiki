@@ -453,7 +453,9 @@ The following options can be given
 
 # External BLAS and LAPACK
 
-MathCompile supports linear algebra functions by using [Eigen](http://eigen.tuxfamily.org) internally. They include two 
+MathCompile supports linear algebra functions by using [Eigen](http://eigen.tuxfamily.org) internally. They include two categories:
+- Basic Linear Algebra Subprograms (BLAS): `Dot`;
+- Linear Algebra PACKage (LAPACK): `Inverse`, `LinearSolve`, `LUDecomposition`, etc.
 
 # Caveats
 
