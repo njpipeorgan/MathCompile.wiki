@@ -100,6 +100,7 @@
 - PseudoInverse
 - LinearSolve
 - LeastSquares
+- LUDecomposition
 - Accumulate
 - Differences
 - Ratios
