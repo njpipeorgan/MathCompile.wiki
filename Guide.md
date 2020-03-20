@@ -11,7 +11,7 @@
 7. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
 8. [Options to CompileToBinary](https://github.com/njpipeorgan/MathCompile/wiki/Guide#options-to-compiletobinary)
 9. [External BLAS and LAPACK](https://github.com/njpipeorgan/MathCompile/wiki/Guide#external-blas-and-lapack)
-9. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
+10. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
 
@@ -450,6 +450,10 @@ The following options can be given
 | "IncludeDirectories" | {}            | directories for header file lookup       |
 | "Libraries"          | {}            | library dependencies                     |
 | "LibraryDirectories" | {}            | directories for library lookup           |
+
+# External BLAS and LAPACK
+
+MathCompile supports linear algebra functions by using [Eigen](http://eigen.tuxfamily.org) internally. They include two 
 
 # Caveats
 
