@@ -10,6 +10,7 @@
 6. [Compilation Errors](https://github.com/njpipeorgan/MathCompile/wiki/Guide#compilation-errors)
 7. [Working with C++](https://github.com/njpipeorgan/MathCompile/wiki/Guide#working-with-c)
 8. [Options to CompileToBinary](https://github.com/njpipeorgan/MathCompile/wiki/Guide#options-to-compiletobinary)
+9. [External BLAS and LAPACK](https://github.com/njpipeorgan/MathCompile/wiki/Guide#external-blas-and-lapack)
 9. [Caveats](https://github.com/njpipeorgan/MathCompile/wiki/Guide#caveats)
 
 # Installation
