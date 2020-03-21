@@ -103,6 +103,7 @@
 - LUDecomposition
 - CholeskyDecomposition
 - SchurDecomposition
+- SingularValueDecomposition
 - Accumulate
 - Differences
 - Ratios
