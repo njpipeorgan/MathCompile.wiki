@@ -101,6 +101,8 @@
 - LinearSolve
 - LeastSquares
 - LUDecomposition
+- CholeskyDecomposition
+- SchurDecomposition
 - Accumulate
 - Differences
 - Ratios
