@@ -92,6 +92,7 @@
 ## Array math
 - Total
 - Mean
+- GeometricMean
 - Dot
 - Inner
 - Outer
