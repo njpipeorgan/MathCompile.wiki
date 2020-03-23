@@ -97,7 +97,9 @@
 - Inner
 - Outer
 - Tr
+- IdentityMatrix
 - Inverse
+- MatrixPower (integral exponent only)
 - PseudoInverse
 - LinearSolve
 - LeastSquares
