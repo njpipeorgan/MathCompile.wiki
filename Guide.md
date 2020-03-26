@@ -74,6 +74,8 @@ If a compiled function needs to be recompiled, it should be unloaded first by `L
 
 # Types
 
+## Supported types
+
 The following table shows the types supported by MathCompile, and how the types are represented:
 
 | Type     | Width | Type specifier |
@@ -92,6 +94,24 @@ The function `Typed` is used to specify the type of function arguments. For exam
 Function[{Typed[x, {Integer, 2}]}, ...]
 ```
 denotes a function taking a matrix (rank-2 array) of integers named `x` as its argument.
+
+## Type promotion
+
+When an arithmetic function is applied on two numbers with distinct types, some of them may be promoted to different types. For addition, subtraction, and multiplication, a common type is defined for each combination of types in the table below, and the numbers are convert to the common type before applying the operation. For division, the common type of two integral types is defined to be `double` instead.
+
+| Types                                   | Common type              |
+|-----------------------------------------|--------------------------|
+| integral of different widths            | the wider integral       |
+| integral of different signedness        | the unsigned integral    |
+| integral and floating-point             | the floating-point       |
+| floating-point of different widths      | the wider floating point |
+| integral and complex                    | the complex              |
+| floating-point `T` and `complex<T>`     | `complex<T>`             |
+| `float` and `complex<double>`           | `complex<double>`        |
+| `double` and `complex<float>`           | `complex<double>`        |
+| `complex<double>` and `complex<float>`  | `complex<double>`        |
+
+Other functions that implicitly depend on arithmetic operations also follow the rules of common types. For example, applying `LinearSolve` on two integral matrices yields a solution matrix of double-precision numbers.
 
 # Scoping
 
