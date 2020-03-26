@@ -465,7 +465,9 @@ The following options can be given
 | "WorkingDirectory"   | Automatic     | directory for temporary files            |
 | "Debug"              | False         | passes debug flags to the C++ compiler   |
 | "MonitorAbort"       | True          | allows interruption by `Abort[]`         |
+| "Defines"            | {}            | Preprocessor definitions                 |
 | "CompileOptions"     | ""            | options passed to the C++ compiler       |
+| "LinkerOptions"      | ""            | options passed to the linker             |
 | "Includes"           | {}            | additional include files                 |
 | "IncludeDirectories" | {}            | directories for header file lookup       |
 | "Libraries"          | {}            | library dependencies                     |
@@ -477,12 +479,12 @@ MathCompile supports linear algebra functions based on [Eigen](http://eigen.tuxf
 
 As for now, you need to define corresponding macros to tell MathCompile to use external libraries: define `WL_USE_CBLAS` for a BLAS library; and define `WL_USE_LAPACKE` for a LAPACK library. In the following example, [Intel MKL](https://software.intel.com/en-us/mkl) is linked and the code is compiled by Microsoft Visual C++ compiler, where `<path-to-mkl>` is the installation path of MKL:
 ```
-f = CompileToBinary[Function[{}, Inverse@RandomReal[1., {5, 5}]], 
-    "CompileOptions"     -> "/DWL_USE_LAPACKE /DWL_USE_CBLAS", 
-    "IncludeDirectories" -> "<path-to-mkl>/include", 
-    "Includes"           -> "mkl.h", 
-    "LibraryDirectories" -> "<path-to-mkl>/lib/intel64_win", 
-    "Libraries"          -> {"mkl_intel_lp64", "mkl_sequential", "mkl_core"}
+f = CompileToBinary[Function[{}, Inverse@RandomReal[1., {5, 5}]],
+    "Defines"            -> {"WL_USE_LAPACKE", "WL_USE_CBLAS"},
+    "IncludeDirectories" -> "<path-to-mkl>/include",
+    "Includes"           -> "mkl.h",
+    "LibraryDirectories" -> "<path-to-mkl>/lib/intel64_win",
+    "Libraries"          -> {"mkl_intel_lp64","mkl_sequential","mkl_core"}
   ]
 ```
 
