@@ -97,14 +97,14 @@ denotes a function taking a matrix (rank-2 array) of integers named `x` as its a
 
 ## Type promotion
 
-When an arithmetic function is applied on two numbers with distinct types, some of them may be promoted to different types. For addition, subtraction, and multiplication, a common type is defined for each combination of types in the table below, and the numbers are convert to the common type before applying the operation. For division, the common type of two integral types is defined to be `double` instead.
+When an arithmetic function is applied on two numbers with distinct types, one or both of them are promoted to a different type. For addition, subtraction, and multiplication, a common type is defined for each combination of types in the table below; the numbers are convert to the common type before applying the operation. For division, the common type of two integral types is defined to be `double` instead.
 
 | Types                                   | Common type              |
 |-----------------------------------------|--------------------------|
 | integral of different widths            | the wider integral       |
 | integral of different signedness        | the unsigned integral    |
 | integral and floating-point             | the floating-point       |
-| floating-point of different widths      | the wider floating point |
+| floating-point of different widths      | the wider floating-point |
 | integral and complex                    | the complex              |
 | floating-point `T` and `complex<T>`     | `complex<T>`             |
 | `float` and `complex<double>`           | `complex<double>`        |
