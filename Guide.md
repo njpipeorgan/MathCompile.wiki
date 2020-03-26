@@ -444,7 +444,7 @@ x = -3;                     // changes 3 to -3 in list
 ```
 `wl::part` can take multiple indices to extract elements from multi-dimensional arrays:
 ```c++
-wl::part(a, 2, 4, -1);  // means a[[4, 5, -1]] in Wolfram Language
+wl::part(a, 2, 4, -1);  // means a[[2, 4, -1]] in Wolfram Language
 ```
 0-based indexing is specified by `wl::cidx`, e.g.
 ```c++
