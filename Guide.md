@@ -223,9 +223,9 @@ f = CompileToBinary@Function[{Typed[x, Real]},
     x + Extern[gety, Typed[Real]][]
   ];
 gety[] := 5;
-f[10]  // returns 15
+f[10]  (* returns 15 *)
 gety[] := 8;
-f[10]  // returns 18
+f[10]  (* returns 18 *)
 ```
 
 ## Inline C++
