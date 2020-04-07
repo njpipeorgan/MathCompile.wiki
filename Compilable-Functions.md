@@ -119,6 +119,12 @@
 - MeanDeviation
 - Covariance
 - Correlation
+- RankedMin
+- RankedMax
+- Quantile
+- Quartiles
+- TakeSmallest
+- TakeLargest
 ## Complex number
 - Complex
 - Re
