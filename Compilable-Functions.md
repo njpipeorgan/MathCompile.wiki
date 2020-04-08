@@ -119,6 +119,7 @@
 - MeanDeviation
 - Covariance
 - Correlation
+- SpearmanRho
 - RankedMin
 - RankedMax
 - Quantile
