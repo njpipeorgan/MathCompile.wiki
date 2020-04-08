@@ -76,6 +76,7 @@
 - OrderedQ
 - Sort
 - Union
+- Complement
 - RotateLeft (partial)
 - RotateRight (partial)
 - Position
