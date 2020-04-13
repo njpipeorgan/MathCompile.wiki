@@ -124,7 +124,6 @@
 - RankedMin
 - RankedMax
 - Quantile
-- Quartiles
 - TakeSmallest
 - TakeLargest
 ## Complex number
